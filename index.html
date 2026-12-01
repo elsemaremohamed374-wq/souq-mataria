@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -87,7 +86,7 @@
 
     <div class="category-strip">
 
-      <a href="#products" data-category="ملابس">
+      <a href="category.html?category=ملابس" data-category="ملابس">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M16 3l4 2 3 5-4 2-2-3v12H7V9l-2 3-4-2 3-5 4-2c1 2 3 3 4 3s3-1 4-3z"/>
@@ -96,7 +95,7 @@
         <span>ملابس وموضة</span>
       </a>
 
-      <a href="#products" data-category="إلكترونيات">
+      <a href="category.html?category=إلكترونيات" data-category="إلكترونيات">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="13" rx="2"/>
@@ -106,7 +105,7 @@
         <span>إلكترونيات</span>
       </a>
 
-      <a href="#products" data-category="مستلزمات المنزل">
+      <a href="category.html?category=مستلزمات%20المنزل" data-category="مستلزمات المنزل">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 11l9-8 9 8"/>
@@ -116,7 +115,7 @@
         <span>مستلزمات المنزل</span>
       </a>
 
-      <a href="#products" data-category="جمال وعناية">
+      <a href="category.html?category=جمال%20وعناية" data-category="جمال وعناية">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 3h6M10 3v5l-4 8a4 4 0 0 0 3.5 5.9h5A4 4 0 0 0 18 16l-4-8V3"/>
@@ -126,7 +125,7 @@
         <span>جمال وعناية</span>
       </a>
 
-      <a href="#products" data-category="أدوات رياضية">
+      <a href="category.html?category=أدوات%20رياضية" data-category="أدوات رياضية">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/>
@@ -136,7 +135,7 @@
         <span>أدوات رياضية</span>
       </a>
 
-      <a href="#products" data-category="أطعمة ومشروبات">
+      <a href="category.html?category=أطعمة%20ومشروبات" data-category="أطعمة ومشروبات">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 3 7 0 9"/>
@@ -145,7 +144,7 @@
         <span>أطعمة ومشروبات</span>
       </a>
 
-      <a href="#products" data-category="هدايا وديكورات">
+      <a href="category.html?category=هدايا%20وديكورات" data-category="هدايا وديكورات">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="9" width="18" height="12" rx="2"/>
@@ -155,7 +154,7 @@
         <span>هدايا وديكورات</span>
       </a>
 
-      <a href="#products" data-category="">
+      <a href="category.html" data-category="">
         <b>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"/>
@@ -293,16 +292,8 @@ document.addEventListener("DOMContentLoaded", async()=>{
     });
   });
 });
-
-document.querySelectorAll("[data-category]").forEach(a=>{
-  a.addEventListener("click",()=>{
-    const q=a.dataset.category;
-    const input=document.querySelector("#home-search");
-    input.value=q;
-    input.dispatchEvent(new Event("input"));
-  });
-});
 </script>
 
 </body>
-</html>
+              </html>
+              
