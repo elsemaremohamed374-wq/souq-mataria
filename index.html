@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d32"><title>سوق ماتاريا | تسوق من متاجر منطقتك</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body>
+<div class="topbar"><div class="container">سوق ماتاريا — متاجر ومنتجات في مكان واحد</div></div>
+<header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a><nav class="navlinks"><a href="index.html">الرئيسية</a><a href="#stores">المتاجر</a><a href="#products">المنتجات</a><a href="auth.html">دخول / حساب جديد</a><a href="dashboard.html">لوحة التاجر</a></nav></div></header>
+<section class="hero"><div class="container"><span class="pill">منطقتك أقرب</span><h1>كل اللي بتدور عليه<br>من متاجر ماتاريا</h1><p>اكتشف المتاجر والمنتجات، وتواصل مع التجار، واطلب احتياجاتك من مكان واحد.</p><a class="btn" href="#stores">اكتشف المتاجر</a></div></section>
+<main class="container">
+<section class="section" id="stores"><div class="sectionhead"><h2>المتاجر</h2><span class="muted">متاجر سوق ماتاريا</span></div><div id="stores-list" class="grid"><div class="empty">جاري تحميل المتاجر...</div></div></section>
+<section class="section" id="products"><div class="sectionhead"><h2>أحدث المنتجات</h2><span class="muted">اختيارات من المتاجر</span></div><div id="products-list" class="grid"><div class="empty">جاري تحميل المنتجات...</div></div></section>
+</main><footer class="footer"><div class="container">© <span data-year></span> سوق ماتاريا — جميع الحقوق محفوظة</div></footer>
+<script>
+document.addEventListener("DOMContentLoaded", async()=>{
+ const s=document.querySelector("#stores-list"), p=document.querySelector("#products-list");
+ if(!db){s.innerHTML='<div class="empty">أكمل إعداد Supabase في assets/config.js لتشغيل الموقع.</div>';p.innerHTML="";return;}
+ const [sr,pr]=await Promise.all([
+  db.from("stores").select("id,store_name,description,city,logo_url").eq("status","active").order("created_at",{ascending:false}).limit(12),
+  db.from("products").select("id,store_id,name,description,price,image_url,stock").eq("status","active").gt("stock",0).order("created_at",{ascending:false}).limit(12)
+ ]);
+ s.innerHTML=sr.error?`<div class="empty">${M.esc(sr.error.message)}</div>`:(sr.data.length?sr.data.map(x=>`<a class="card" href="store.html?id=${x.id}"><div class="storeimg">${x.logo_url?`<img src="${M.esc(x.logo_url)}" alt="">`:"م"}</div><div class="cardbody"><b>${M.esc(x.store_name)}</b><div class="muted">${M.esc(x.city||"")}</div><p class="muted">${M.esc(x.description||"")}</p></div></a>`).join(""):'<div class="empty">لا توجد متاجر منشورة حاليًا.</div>');
+ p.innerHTML=pr.error?`<div class="empty">${M.esc(pr.error.message)}</div>`:(pr.data.length?pr.data.map(x=>`<a class="card" href="store.html?id=${x.store_id}"><div class="productimg"><img src="${M.esc(M.image(x.image_url))}" alt=""></div><div class="cardbody"><b>${M.esc(x.name)}</b><p class="muted">${M.esc(x.description||"")}</p><div class="price">${M.money(x.price)}</div></div></a>`).join(""):'<div class="empty">لا توجد منتجات منشورة حاليًا.</div>');
+});
+</script></body></html>
