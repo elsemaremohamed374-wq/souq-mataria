@@ -1,20 +1,232 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123d32"><title>سوق ماتاريا | تسوق من متاجر منطقتك</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body>
-<div class="topbar"><div class="container">سوق ماتاريا — متاجر ومنتجات في مكان واحد</div></div>
-<header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a><nav class="navlinks"><a href="index.html">الرئيسية</a><a href="#stores">المتاجر</a><a href="#products">المنتجات</a><a href="auth.html">دخول / حساب جديد</a><a href="dashboard.html">لوحة التاجر</a></nav></div></header>
-<section class="hero"><div class="container"><span class="pill">منطقتك أقرب</span><h1>كل اللي بتدور عليه<br>من متاجر ماتاريا</h1><p>اكتشف المتاجر والمنتجات، وتواصل مع التجار، واطلب احتياجاتك من مكان واحد.</p><a class="btn" href="#stores">اكتشف المتاجر</a></div></section>
-<main class="container">
-<section class="section" id="stores"><div class="sectionhead"><h2>المتاجر</h2><span class="muted">متاجر سوق ماتاريا</span></div><div id="stores-list" class="grid"><div class="empty">جاري تحميل المتاجر...</div></div></section>
-<section class="section" id="products"><div class="sectionhead"><h2>أحدث المنتجات</h2><span class="muted">اختيارات من المتاجر</span></div><div id="products-list" class="grid"><div class="empty">جاري تحميل المنتجات...</div></div></section>
-</main><footer class="footer"><div class="container">© <span data-year></span> سوق ماتاريا — جميع الحقوق محفوظة</div></footer>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#063b2d">
+<title>سوق ماتاريا | كل احتياجاتك في مكان واحد</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body class="home-page">
+
+<div class="market-topline">
+  <div class="market-wrap topline-inner">
+    <span>🌤️ المطرية - القاهرة</span>
+    <div><a href="auth.html">إنشاء حساب</a><i></i><a href="auth.html">تسجيل دخول</a></div>
+  </div>
+</div>
+
+<header class="market-header">
+  <div class="market-wrap header-main">
+    <a class="market-logo" href="index.html">
+      <span class="logo-cart">🛒</span>
+      <span><b>سوق ماتاريا</b><small>كل احتياجاتك في مكان واحد</small></span>
+    </a>
+    <label class="market-search">
+      <span>⌕</span>
+      <input id="home-search" type="search" placeholder="ابحث عن منتج أو متجر...">
+    </label>
+    <a class="seller-link" href="dashboard.html">لوحة التاجر</a>
+  </div>
+
+  <nav class="market-wrap market-nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="#stores">المتاجر</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#products">المنتجات</a>
+    <a href="#ads">الإعلانات</a>
+    <a href="auth.html">حساب جديد / دخول</a>
+  </nav>
+</header>
+
+<main>
+  <section class="market-wrap hero-shell">
+    <div class="market-hero">
+      <img src="assets/hero-market.png" alt="مشهد مصري بطابع سوق ماتاريا">
+      <div class="hero-shade"></div>
+
+      <div class="hero-copy">
+        <span class="hero-kicker">أهلاً بيك في سوق منطقتك</span>
+        <h1>سوق ماتاريا</h1>
+        <h2>كل احتياجاتك من سوق منطقتك</h2>
+        <p>اكتشف متاجر ومنتجات المطرية في مكان واحد</p>
+        <a class="gold-cta" href="#stores">تصفح المتاجر <b>←</b></a>
+      </div>
+
+      <button class="hero-arrow prev" aria-label="السابق">›</button>
+      <button class="hero-arrow next" aria-label="التالي">‹</button>
+
+      <div class="hero-dots">
+        <span class="active"></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="market-wrap promo-wrap">
+    <div class="promo-banner">
+      <div class="promo-tag">عروض<br><strong>مميزة</strong></div>
+      <div class="promo-copy">
+        <b>عروض خاصة لفترة محدودة!</b>
+        <span>اكتشف الجديد من متاجر سوق ماتاريا</span>
+      </div>
+      <a href="#products">اكتشف العروض <b>←</b></a>
+      <span class="promo-gift">🎁</span>
+    </div>
+  </section>
+
+  <section class="market-wrap home-section" id="categories">
+    <div class="market-section-title">
+      <h2>تصفح أقسام السوق</h2><span>▦</span>
+    </div>
+
+    <div class="category-strip">
+      <a href="#products" data-category="ملابس"><b>♟</b><span>ملابس وموضة</span></a>
+      <a href="#products" data-category="إلكترونيات"><b>▣</b><span>إلكترونيات</span></a>
+      <a href="#products" data-category="مستلزمات المنزل"><b>⌂</b><span>مستلزمات المنزل</span></a>
+      <a href="#products" data-category="جمال وعناية"><b>✿</b><span>جمال وعناية</span></a>
+      <a href="#products" data-category="أدوات رياضية"><b>⚽</b><span>أدوات رياضية</span></a>
+      <a href="#products" data-category="أطعمة ومشروبات"><b>▤</b><span>أطعمة ومشروبات</span></a>
+      <a href="#products" data-category="هدايا وديكورات"><b>✿</b><span>هدايا وديكورات</span></a>
+      <a href="#products" data-category=""><b>•••</b><span>جميع الأقسام</span></a>
+    </div>
+  </section>
+
+  <section class="market-wrap featured-layout" id="ads">
+    <aside class="ad-feature">
+      <div class="ad-head">📣 إعلان مميز</div>
+      <div class="ad-art">
+        <span>مساحة إعلانك هنا</span>
+        <b>خلّي متجرك<br>قدام كل الناس</b>
+        <small>أعلن في سوق ماتاريا</small>
+        <a href="auth.html">تواصل معنا ←</a>
+      </div>
+    </aside>
+
+    <div class="stores-feature" id="stores">
+      <div class="market-section-title">
+        <h2>متاجر مميزة</h2><span>🏪</span>
+      </div>
+      <div id="stores-list" class="market-cards">
+        <div class="market-empty">جاري تحميل المتاجر...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="market-wrap home-section" id="products">
+    <div class="market-section-title">
+      <h2>أحدث المنتجات</h2><span>🛍️</span>
+    </div>
+    <div id="products-list" class="market-cards product-cards">
+      <div class="market-empty">جاري تحميل المنتجات...</div>
+    </div>
+  </section>
+</main>
+
+<footer class="market-footer">
+  <div class="footer-silhouette">✦　⌂　♜　✦　⌂　♜　✦　⌂　♜　✦</div>
+  <div class="market-wrap footer-inner">
+    <b>© سوق ماتاريا - جميع الحقوق محفوظة</b>
+    <div>
+      <a href="index.html">الرئيسية</a>
+      <a href="auth.html">تواصل معنا</a>
+      <a href="README.md">عن السوق</a>
+    </div>
+  </div>
+</footer>
+
 <script>
 document.addEventListener("DOMContentLoaded", async()=>{
- const s=document.querySelector("#stores-list"), p=document.querySelector("#products-list");
- if(!db){s.innerHTML='<div class="empty">أكمل إعداد Supabase في assets/config.js لتشغيل الموقع.</div>';p.innerHTML="";return;}
- const [sr,pr]=await Promise.all([
-  db.from("stores").select("id,store_name,description,city,logo_url").eq("status","active").order("created_at",{ascending:false}).limit(12),
-  db.from("products").select("id,store_id,name,description,price,image_url,stock").eq("status","active").gt("stock",0).order("created_at",{ascending:false}).limit(12)
- ]);
- s.innerHTML=sr.error?`<div class="empty">${M.esc(sr.error.message)}</div>`:(sr.data.length?sr.data.map(x=>`<a class="card" href="store.html?id=${x.id}"><div class="storeimg">${x.logo_url?`<img src="${M.esc(x.logo_url)}" alt="">`:"م"}</div><div class="cardbody"><b>${M.esc(x.store_name)}</b><div class="muted">${M.esc(x.city||"")}</div><p class="muted">${M.esc(x.description||"")}</p></div></a>`).join(""):'<div class="empty">لا توجد متاجر منشورة حاليًا.</div>');
- p.innerHTML=pr.error?`<div class="empty">${M.esc(pr.error.message)}</div>`:(pr.data.length?pr.data.map(x=>`<a class="card" href="store.html?id=${x.store_id}"><div class="productimg"><img src="${M.esc(M.image(x.image_url))}" alt=""></div><div class="cardbody"><b>${M.esc(x.name)}</b><p class="muted">${M.esc(x.description||"")}</p><div class="price">${M.money(x.price)}</div></div></a>`).join(""):'<div class="empty">لا توجد منتجات منشورة حاليًا.</div>');
+  const stores=document.querySelector("#stores-list");
+  const products=document.querySelector("#products-list");
+  const search=document.querySelector("#home-search");
+
+  if(!window.db){
+    stores.innerHTML='<div class="market-empty">اربط قاعدة بيانات Supabase من assets/config.js لعرض المتاجر.</div>';
+    products.innerHTML='<div class="market-empty">سيتم عرض المنتجات بعد إعداد قاعدة البيانات.</div>';
+    return;
+  }
+
+  const [sr,pr]=await Promise.all([
+    db.from("stores")
+      .select("id,store_name,description,city,logo_url")
+      .eq("status","active")
+      .order("created_at",{ascending:false})
+      .limit(8),
+
+    db.from("products")
+      .select("id,store_id,name,description,price,image_url,stock")
+      .eq("status","active")
+      .gt("stock",0)
+      .order("created_at",{ascending:false})
+      .limit(12)
+  ]);
+
+  if(sr.error){
+    stores.innerHTML='<div class="market-empty">تعذر تحميل المتاجر: '+safe(sr.error.message)+'</div>';
+  }else{
+    stores.innerHTML=sr.data.length
+      ? sr.data.map(x=>`
+        <a class="market-card" href="store.html?id=${encodeURIComponent(x.id)}">
+          <div class="market-card-image">
+            ${x.logo_url?`<img src="${safe(x.logo_url)}" alt="">`:'🏪'}
+          </div>
+          <div class="market-card-info">
+            <b>${safe(x.store_name)}</b>
+            <small>${safe(x.city||"المطرية")}</small>
+            <span class="visit-store">زيارة المتجر ←</span>
+          </div>
+        </a>`).join("")
+      : '<div class="market-empty">لا توجد متاجر منشورة حاليًا.</div>';
+  }
+
+  if(pr.error){
+    products.innerHTML='<div class="market-empty">تعذر تحميل المنتجات: '+safe(pr.error.message)+'</div>';
+  }else{
+    products.innerHTML=pr.data.length
+      ? pr.data.map(x=>`
+        <a class="market-card" href="store.html?id=${encodeURIComponent(x.store_id)}">
+          <div class="market-card-image product-photo">
+            ${x.image_url?`<img src="${safe(x.image_url)}" alt="">`:'🛍️'}
+          </div>
+          <div class="market-card-info">
+            <b>${safe(x.name)}</b>
+            <small>${safe(x.description||"")}</small>
+            <strong>${money(x.price)}</strong>
+          </div>
+        </a>`).join("")
+      : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
+  }
+
+  function safe(v){
+    return String(v??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  function money(v){
+    return Number(v||0).toLocaleString("ar-EG")+" ج.م";
+  }
+
+  search.addEventListener("input",()=>{
+    const q=search.value.trim().toLowerCase();
+    document.querySelectorAll(".market-card").forEach(card=>{
+      card.hidden=!card.innerText.toLowerCase().includes(q);
+    });
+  });
 });
-</script></body></html>
+
+document.querySelectorAll("[data-category]").forEach(a=>{
+  a.addEventListener("click",()=>{
+    const q=a.dataset.category;
+    const input=document.querySelector("#home-search");
+    input.value=q;
+    input.dispatchEvent(new Event("input"));
+  });
+});
+</script>
+
+</body>
+</html>
