@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d32">
+<title>القسم | سوق ماتاريا</title>
+
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+.category-page{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 16px;
+}
+.category-head{
+  background:#123d32;
+  color:#fff;
+  border-radius:18px;
+  padding:28px 20px;
+  margin-bottom:25px;
+}
+.category-head h1{
+  margin:0 0 8px;
+  font-size:27px;
+}
+.category-head p{
+  margin:0;
+  color:#dce9e1;
+}
+.category-tools{
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+}
+.category-tools input{
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-family:inherit;
+}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.product-card{
+  background:#fff;
+  border:1px solid #e8e8e8;
+  border-radius:14px;
+  overflow:hidden;
+  padding:12px;
+}
+.product-card img{
+  width:100%;
+  height:170px;
+  object-fit:contain;
+  background:#f7f7f4;
+  border-radius:10px;
+}
+.product-card h3{
+  font-size:15px;
+  margin:12px 0 8px;
+}
+.product-price{
+  color:#123d32;
+  font-weight:800;
+}
+.empty-message{
+  text-align:center;
+  padding:45px 15px;
+  color:#777;
+  background:#f7f7f4;
+  border-radius:14px;
+  grid-column:1/-1;
+}
+.back-home{
+  display:inline-block;
+  color:#123d32;
+  text-decoration:none;
+  margin-bottom:18px;
+  font-weight:700;
+}
+@media(max-width:700px){
+  .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-card img{height:135px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="category-page">
+
+<a class="back-home" href="index.html">→ العودة للرئيسية</a>
+
+<header class="category-head">
+  <h1 id="categoryTitle">القسم</h1>
+  <p id="categoryDescription">تصفح منتجات هذا القسم في سوق ماتاريا</p>
+</header>
+
+<div class="category-tools">
+  <input id="productSearch" type="search" placeholder="ابحث عن منتج داخل القسم...">
+</div>
+
+<section class="products-grid" id="productsGrid">
+  <div class="empty-message">جاري تحميل المنتجات...</div>
+</section>
+
+</main>
+
+<script src="assets/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/app.js"></script>
+
+<script>
+const params = new URLSearchParams(location.search);
+const category = params.get("category") || "";
+
+const categoryNames = {
+  electronics:"الإلكترونيات",
+  fashion:"الملابس والأزياء",
+  home:"المنزل والمطبخ",
+  food:"الأطعمة والمشروبات",
+  beauty:"الجمال والعناية",
+  accessories:"الإكسسوارات",
+  services:"الخدمات"
+};
+
+const title = categoryNames[category] || category || "كل المنتجات";
+
+document.title = title + " | سوق ماتاريا";
+document.getElementById("categoryTitle").textContent = title;
+
+const grid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("productSearch");
+
+let products = [];
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function renderProducts(){
+  const search = searchInput.value.trim().toLowerCase();
+
+  const filtered = products.filter(product => {
+    const name = String(product.name || product.title || "").toLowerCase();
+    return name.includes(search);
+  });
+
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty-message">لا توجد منتجات في هذا القسم حاليًا</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => {
+    const name = escapeHTML(product.name || product.title || "منتج");
+    const price = Number(product.price);
+    const image = escapeHTML(product.image_url || product.image || "assets/placeholder.svg");
+
+    return `
+      <article class="product-card">
+        <img src="${image}" alt="${name}" onerror="this.src='assets/placeholder.svg'">
+        <h3>${name}</h3>
+        <div class="product-price">
+          ${Number.isFinite(price) ? price.toLocaleString("ar-EG") + " جنيه" : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadProducts(){
+  if(!window.db){
+    grid.innerHTML = '<div class="empty-message">قاعدة البيانات غير متصلة حاليًا. سيتم تفعيل عرض المنتجات بعد إعداد Supabase.</div>';
+    return;
+  }
+
+  try{
+    const {data,error} = await window.db
+      .from("products")
+      .select("*")
+      .eq("category",category);
+
+    if(error) throw error;
+
+    products = data || [];
+    renderProducts();
+  }catch(error){
+    console.error(error);
+    grid.innerHTML = '<div class="empty-message">حصلت مشكلة أثناء تحميل المنتجات.</div>';
+  }
+}
+
+searchInput.addEventListener("input",renderProducts);
+
+loadProducts();
+</script>
+
+</body>
+</html>
