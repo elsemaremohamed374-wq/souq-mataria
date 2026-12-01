@@ -201,3 +201,87 @@ th{background:#f3f6f2;color:var(--green)}
 .footer-inner{flex-direction:column;text-align:center}
 .footer-inner div{flex-wrap:wrap;justify-content:center}
 }
+/* =================================
+   MATARIA - EUROPEAN CATEGORY DESIGN
+================================= */
+
+.category-strip a {
+  background: #fff;
+  border: 1px solid #e5e9e5;
+  border-radius: 16px;
+  min-height: 120px;
+  gap: 8px;
+  color: #123d32;
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
+  transition: background .25s ease, border-color .25s ease,
+              transform .25s ease, box-shadow .25s ease;
+}
+
+.category-strip a:last-child {
+  background: #fff;
+  color: #123d32;
+}
+
+.category-strip a:hover {
+  background: #123d32;
+  color: #fff;
+  border-color: #123d32;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(18,61,50,.12);
+}
+
+.category-strip a b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: #f2f5f2;
+  color: #123d32;
+  font-size: 0;
+  line-height: 1;
+  transition: .25s ease;
+}
+
+.category-strip a b svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.category-strip a:hover b {
+  background: #e8c66e;
+  color: #123d32;
+}
+
+.category-strip a span {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+@media(max-width:600px) {
+  .category-strip a {
+    min-height: 100px;
+  }
+
+  .category-strip a b {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .category-strip a b svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .category-strip a span {
+    font-size: 11px;
+  }
+}
