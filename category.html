@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#092b4c">
-<title>الأقسام | سوق المطرية</title>
+<meta name="theme-color" content="#092844">
+<title>أقسام سوق المطرية</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 
 <style>
 :root{
- --navy:#092b4c;
+ --navy:#092844;
  --navy2:#123e65;
  --blue:#159bb2;
  --sky:#eaf7fb;
@@ -80,7 +80,6 @@ button{cursor:pointer}
  font-size:12px;font-weight:800;color:var(--navy)
 }
 .head-actions .primary{background:var(--blue);color:#fff}
-
 .nav{border-top:1px solid #f0f3f6}
 .nav-in{
  display:flex;gap:26px;align-items:center;
@@ -95,7 +94,7 @@ main{padding-bottom:45px}
 
 .hero{
  position:relative;isolation:isolate;overflow:hidden;
- min-height:250px;border-radius:22px;
+ min-height:260px;border-radius:22px;
  background:linear-gradient(110deg,#0b3457,#11627d);
  box-shadow:var(--shadow);display:flex;align-items:center;
  padding:30px 5%;color:#fff
@@ -106,8 +105,8 @@ main{padding-bottom:45px}
 }
 .hero:after{
  content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(270deg,rgba(5,31,57,.95),
- rgba(7,48,77,.83) 43%,rgba(7,48,77,.08))
+ background:linear-gradient(270deg,rgba(5,31,57,.94),
+ rgba(7,48,77,.78) 43%,rgba(7,48,77,.08))
 }
 .hero-copy{max-width:600px}
 .kicker{
@@ -135,7 +134,11 @@ main{padding-bottom:45px}
 .title-icon{
  width:39px;height:39px;border-radius:12px;
  background:var(--sky);color:var(--blue);
- display:grid;place-items:center;font-size:20px
+ display:grid;place-items:center
+}
+.title-icon svg{
+ width:22px;height:22px;fill:none;stroke:currentColor;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
 }
 .section-title h2{
  font-size:19px;margin:0;font-weight:900;color:var(--navy)
@@ -249,6 +252,7 @@ main{padding-bottom:45px}
 }
 .footer strong{font-size:17px;display:block;color:#fff}
 .mobile-nav{display:none}
+[hidden]{display:none!important}
 
 @media(max-width:850px){
  .category-grid,.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -365,15 +369,11 @@ main{padding-bottom:45px}
  </div>
 
  <section class="hero">
-  <img id="heroImage"
-  src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85"
-  alt="سوق المطرية">
+  <img id="heroImage" src="assets/hero-market.png" alt="سوق المطرية">
   <div class="hero-copy">
    <span class="kicker" id="heroLabel">MATARIA MARKET</span>
    <h1 id="heroTitle">تسوّق من أقسام سوق المطرية</h1>
-   <p id="heroDescription">
-    اكتشف المنتجات والمتاجر القريبة منك، وكل احتياجاتك في مكان واحد.
-   </p>
+   <p id="heroDescription">اكتشف المنتجات والمتاجر القريبة منك، وكل احتياجاتك في مكان واحد.</p>
    <a class="hero-btn" href="#products">اكتشف المنتجات <span>←</span></a>
   </div>
  </section>
@@ -381,7 +381,14 @@ main{padding-bottom:45px}
  <section class="section">
   <div class="section-title">
    <div class="title-main">
-    <span class="title-icon">▦</span>
+    <span class="title-icon">
+     <svg viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
+     </svg>
+    </span>
     <div>
      <h2>تصفح الأقسام</h2>
      <p>اختار القسم المناسب ليك واكتشف المنتجات</p>
@@ -446,7 +453,7 @@ main{padding-bottom:45px}
 const CATEGORIES=[
  {
   key:"ملابس",name:"ملابس وموضة",
-  image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85",
   label:"FASHION",title:"الملابس والموضة",
   desc:"اختيارات متنوعة من الملابس والأحذية والإكسسوارات من متاجر المطرية.",
   subs:["ملابس رجالي","ملابس حريمي","ملابس أطفال","أحذية","شنط","إكسسوارات"],
@@ -454,7 +461,7 @@ const CATEGORIES=[
  },
  {
   key:"إلكترونيات",name:"إلكترونيات",
-  image:"https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=85",
   label:"TECHNOLOGY",title:"قسم الإلكترونيات",
   desc:"اكتشف الأجهزة والإكسسوارات الإلكترونية من متاجر سوق المطرية.",
   subs:["موبايلات","سماعات","لابتوبات","شاشات","إكسسوارات","أجهزة ذكية"],
@@ -462,7 +469,7 @@ const CATEGORIES=[
  },
  {
   key:"مستلزمات المنزل",name:"مستلزمات المنزل",
-  image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85",
   label:"HOME & LIVING",title:"المنزل والمطبخ",
   desc:"كل ما يحتاجه بيتك من أدوات عملية ولمسات جميلة لكل ركن.",
   subs:["أدوات المطبخ","أجهزة منزلية","ديكور","مفروشات","تنظيم المنزل","إضاءة"],
@@ -470,7 +477,7 @@ const CATEGORIES=[
  },
  {
   key:"جمال وعناية",name:"جمال وعناية",
-  image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=85",
   label:"BEAUTY",title:"الجمال والعناية",
   desc:"منتجات العناية الشخصية والجمال من متاجر منطقتك.",
   subs:["عناية بالبشرة","العناية بالشعر","عطور","مكياج","مستلزمات تجميل","عناية شخصية"],
@@ -478,7 +485,7 @@ const CATEGORIES=[
  },
  {
   key:"أدوات رياضية",name:"أدوات رياضية",
-  image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=85",
   label:"SPORT",title:"الأدوات الرياضية",
   desc:"اكتشف الأدوات والملابس والمستلزمات الرياضية.",
   subs:["أدوات الجيم","ملابس رياضية","كرة قدم","معدات تدريب","دراجات","إكسسوارات"],
@@ -486,7 +493,7 @@ const CATEGORIES=[
  },
  {
   key:"أطعمة ومشروبات",name:"أطعمة ومشروبات",
-  image:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85",
   label:"FOOD & DRINKS",title:"الأطعمة والمشروبات",
   desc:"اختيارات متنوعة من الأطعمة والمشروبات من متاجر منطقتك.",
   subs:["خضار وفواكه","مشروبات","مخبوزات","منتجات ألبان","حلويات","مواد غذائية"],
@@ -494,7 +501,7 @@ const CATEGORIES=[
  },
  {
   key:"هدايا وديكورات",name:"هدايا وديكورات",
-  image:"https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=85",
+  image:"https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=85",
   label:"GIFTS & DECOR",title:"الهدايا والديكورات",
   desc:"أفكار هدايا ولمسات ديكور مميزة لكل مناسبة.",
   subs:["هدايا","ديكورات","ورود","تحف","إكسسوارات منزلية","مناسبات"],
@@ -504,7 +511,7 @@ const CATEGORIES=[
 
 const ALL={
  key:"",name:"جميع الأقسام",
- image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=85",
+ image:"assets/hero-market.png",
  label:"MATARIA MARKET",
  title:"تسوّق من أقسام سوق المطرية",
  desc:"اكتشف المنتجات والمتاجر القريبة منك، وكل احتياجاتك في مكان واحد.",
@@ -557,8 +564,7 @@ function renderCategories(){
   '" href="category.html'+
   (c.key?'?category='+encodeURIComponent(c.key):'')+'">'+
   '<div class="category-photo">'+
-  '<img src="'+c.image+'" alt="'+esc(c.name)+
-  '" loading="lazy" onerror="this.style.opacity=0.2">'+
+  '<img src="'+c.image+'" alt="'+esc(c.name)+'" loading="lazy">'+
   '</div>'+
   '<div class="category-info"><b>'+esc(c.name)+
   '</b><span class="arrow">←</span></div></a>'
@@ -626,8 +632,7 @@ function renderProducts(){
   '<article class="product-card">'+
   '<div class="product-image">'+
   (p.image_url
-   ?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+
-    '" loading="lazy" onerror="this.style.display=\\'none\\'">'
+   ?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy">'
    :'<span>▣</span>')+
   '</div>'+
   '<div class="product-info">'+
@@ -644,12 +649,5 @@ async function loadProducts(){
  if(!window.db){
   $("productGrid").innerHTML=
    '<div class="empty"><strong>قاعدة البيانات غير متصلة</strong>'+
-   'راجع إعدادات Supabase في assets/config.js، وبعد الربط هتظهر المنتجات تلقائيًا.</div>';
-  return;
- }
-
- try{
-  const {data,error}=await db
-   .from("products")
-   .select("id,name,description,price,image_url,stock,status,created_at")
-   .eq("sta
+   'راجع إعدادات Supabase في assets/config.js.</div>';
+  ret
