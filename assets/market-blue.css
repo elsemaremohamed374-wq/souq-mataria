@@ -1,0 +1,286 @@
+
+/* الهوية الجديدة لسوق المطرية */
+.home-page{
+  --navy:#092844;
+  --navy2:#123d60;
+  --blue:#159bb2;
+  --sky:#e8f6fb;
+  --ink:#102b45;
+  --muted:#718196;
+  --line:#e2edf3;
+  background:#f8fbfd;
+  color:var(--ink);
+}
+
+.home-page .market-topline{
+  background:var(--navy);
+  color:#fff;
+}
+
+.home-page .market-header{
+  background:#fff;
+  color:var(--navy);
+  box-shadow:0 4px 18px rgba(9,43,76,.08);
+}
+
+.home-page .market-logo{
+  color:var(--navy);
+}
+
+.home-page .market-logo small{
+  color:var(--muted);
+}
+
+.home-page .logo-cart{
+  color:var(--blue);
+}
+
+.home-page .market-search{
+  background:#f0f4f8;
+  color:var(--navy);
+  border:1px solid var(--line);
+}
+
+.home-page .market-search span{
+  color:var(--navy);
+}
+
+.home-page .market-search input{
+  color:var(--ink);
+}
+
+.home-page .seller-link{
+  background:var(--blue);
+  color:#fff;
+}
+
+.home-page .market-nav{
+  border-top:1px solid var(--line);
+}
+
+.home-page .market-nav a{
+  color:var(--navy);
+}
+
+.home-page .market-nav a:hover{
+  color:var(--blue);
+}
+
+.home-page .market-hero{
+  background:var(--navy);
+  box-shadow:0 12px 30px rgba(9,43,76,.12);
+}
+
+.home-page .hero-shade{
+  background:linear-gradient(
+    90deg,
+    rgba(5,31,57,.05),
+    rgba(5,31,57,.18) 35%,
+    rgba(5,31,57,.82) 100%
+  );
+}
+
+.home-page .hero-copy h1{
+  color:#fff;
+}
+
+.home-page .hero-kicker{
+  color:#8ee5ef;
+}
+
+.home-page .gold-cta{
+  background:var(--blue);
+  color:#fff;
+}
+
+.home-page .hero-arrow{
+  background:rgba(9,40,68,.85);
+}
+
+.home-page .hero-dots span.active{
+  background:#65d4e2;
+}
+
+.home-page .promo-banner{
+  background:linear-gradient(110deg,#0b3457,#145477);
+  color:#fff;
+  box-shadow:0 7px 22px rgba(9,43,76,.12);
+}
+
+.home-page .promo-tag{
+  background:var(--blue);
+  color:#fff;
+}
+
+.home-page .promo-banner>a{
+  background:#fff;
+  color:var(--navy);
+}
+
+.home-page .market-section-title{
+  color:var(--navy);
+}
+
+.home-page .market-section-title span{
+  color:var(--blue);
+}
+
+.home-page .category-strip a{
+  background:#fff;
+  color:var(--navy);
+  border:1px solid var(--line);
+  box-shadow:0 4px 15px rgba(9,43,76,.06);
+}
+
+.home-page .category-strip a:hover,
+.home-page .category-strip a:last-child{
+  background:var(--sky);
+  color:var(--navy);
+  border-color:#b9dce7;
+  transform:translateY(-3px);
+}
+
+.home-page .category-strip b{
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+}
+
+.home-page .category-strip b svg{
+  width:38px;
+  height:38px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.home-page .featured-layout{
+  align-items:stretch;
+}
+
+.home-page .ad-feature{
+  background:var(--navy);
+  box-shadow:0 7px 22px rgba(9,43,76,.12);
+}
+
+.home-page .ad-head{
+  color:#8ee5ef;
+}
+
+.home-page .ad-art{
+  background:linear-gradient(145deg,#0b3457,#159bb2);
+  color:#fff;
+}
+
+.home-page .ad-art a{
+  background:#fff;
+  color:var(--navy);
+}
+
+.home-page .stores-feature{
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 5px 18px rgba(9,43,76,.05);
+}
+
+.home-page .market-card{
+  border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(9,43,76,.05);
+}
+
+.home-page .market-card-image{
+  background:var(--sky);
+  color:var(--blue);
+}
+
+.home-page .market-card-info b{
+  color:var(--navy);
+}
+
+.home-page .market-card-info small{
+  color:var(--muted);
+}
+
+.home-page .visit-store{
+  background:var(--navy);
+  color:#fff;
+}
+
+.home-page .product-cards strong{
+  color:var(--blue);
+}
+
+.home-page .market-empty{
+  border-color:#c8dce7;
+  color:var(--muted);
+}
+
+.home-page .market-footer{
+  background:var(--navy);
+  color:#fff;
+}
+
+.home-page .footer-silhouette{
+  background:var(--navy);
+  border-bottom:3px solid var(--blue);
+  color:#8ee5ef;
+}
+
+@media(max-width:850px){
+  .home-page .category-strip{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+  .home-page .header-main{
+    flex-wrap:wrap;
+  }
+
+  .home-page .market-logo b{
+    font-size:23px;
+  }
+
+  .home-page .market-nav{
+    gap:16px;
+  }
+
+  .home-page .market-hero{
+    height:260px;
+  }
+
+  .home-page .hero-copy{
+    inset:0 8% 0 8%;
+  }
+
+  .home-page .hero-copy h1{
+    font-size:34px;
+  }
+
+  .home-page .hero-copy h2{
+    font-size:20px;
+  }
+
+  .home-page .hero-copy p{
+    font-size:13px;
+  }
+
+  .home-page .category-strip{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .home-page .featured-layout{
+    grid-template-columns:1fr;
+  }
+
+  .home-page .market-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .home-page .promo-banner{
+    flex-wrap:wrap;
+    text-align:center;
+  }
+}
