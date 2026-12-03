@@ -1,24 +1,321 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التاجر | سوق ماتاريا</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body><header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a><div class="row"><a href="index.html">عرض الموقع</a><button data-signout class="secondary">تسجيل الخروج</button></div></div></header><main class="container section"><div class="sectionhead"><h1>لوحة التاجر</h1><span id="who" class="muted">جارٍ التحقق...</span></div><div id="notice" class="notice" hidden></div><div id="roleWarning" class="empty" hidden>هذه اللوحة مخصصة لحساب التاجر.</div><div id="dashboard" hidden>
-<div class="statgrid"><div class="stat">المنتجات<strong id="productCount">0</strong></div><div class="stat">الطلبات<strong id="orderCount">0</strong></div><div class="stat">الإعلانات<strong id="adCount">0</strong></div><div class="stat">حالة المتجر<strong id="storeStatus">—</strong></div></div>
-<div class="tabs"><button class="tab active" data-tab="store">إدارة المتجر</button><button class="tab" data-tab="products">إدارة المنتجات</button><button class="tab" data-tab="orders">الطلبات</button><button class="tab" data-tab="ads">الإعلانات</button></div>
-<section id="tab-store" class="panel"><h2>بيانات المتجر</h2><form id="storeForm" class="formgrid"><div class="field"><label>اسم المتجر</label><input id="store_name" required maxlength="100"></div><div class="field"><label>المدينة / المنطقة</label><input id="city"></div><div class="field full"><label>وصف المتجر</label><textarea id="description"></textarea></div><div class="field"><label>العنوان</label><input id="address"></div><div class="field"><label>رقم التواصل</label><input id="phone"></div><div class="field"><label>رابط الشعار (صورة)</label><input id="logo_url" type="url"></div><div class="field"><label>حالة المتجر</label><select id="status"><option value="active">مفتوح ومنشور</option><option value="paused">موقوف مؤقتًا</option></select></div><div class="field full"><button>حفظ بيانات المتجر</button></div></form></section>
-<section id="tab-products" class="panel" hidden><h2>إضافة منتج</h2><form id="productForm" class="formgrid"><div class="field"><label>اسم المنتج</label><input id="pname" required></div><div class="field"><label>السعر بالجنيه</label><input id="price" type="number" min="0" step=".01" required></div><div class="field"><label>الكمية المتاحة</label><input id="stock" type="number" min="0" value="1" required></div><div class="field"><label>رابط صورة المنتج</label><input id="image_url" type="url"></div><div class="field full"><label>الوصف</label><textarea id="pdesc"></textarea></div><div class="field full"><button>إضافة المنتج</button></div></form><div class="tablewrap"><table><thead><tr><th>المنتج</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="productsRows"></tbody></table></div></section>
-<section id="tab-orders" class="panel" hidden><h2>طلبات المتجر</h2><div class="tablewrap"><table><thead><tr><th>رقم</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="ordersRows"></tbody></table></div></section>
-<section id="tab-ads" class="panel" hidden><h2>طلب إعلان للمتجر</h2><form id="adForm" class="formgrid"><div class="field"><label>نوع الباقة</label><select id="plan"><option value="basic">أساسية</option><option value="featured">مميزة</option><option value="premium">ذهبية</option></select></div><div class="field"><label>مدة الإعلان بالأيام</label><input id="days" type="number" min="1" max="30" value="7"></div><div class="field full"><label>ملاحظات</label><textarea id="adnotes"></textarea></div><div class="field full"><button>إرسال طلب الإعلان</button></div></form><div id="adsRows"></div></section></div></main>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التاجر | سوق ماتاريا</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<header class="nav">
+<div class="container navin">
+<a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a>
+<div class="row">
+<a href="index.html">عرض الموقع</a>
+<button data-signout class="secondary">تسجيل الخروج</button>
+</div>
+</div>
+</header>
+
+<main class="container section">
+<div class="sectionhead">
+<h1>لوحة التاجر</h1>
+<span id="who" class="muted">جارٍ التحقق...</span>
+</div>
+
+<div id="notice" class="notice" hidden></div>
+<div id="roleWarning" class="empty" hidden>هذه اللوحة مخصصة لحساب التاجر.</div>
+
+<div id="dashboard" hidden>
+<div class="statgrid">
+<div class="stat">المنتجات<strong id="productCount">0</strong></div>
+<div class="stat">الطلبات<strong id="orderCount">0</strong></div>
+<div class="stat">الإعلانات<strong id="adCount">0</strong></div>
+<div class="stat">حالة المتجر<strong id="storeStatus">—</strong></div>
+</div>
+
+<div class="tabs">
+<button class="tab active" data-tab="store">إدارة المتجر</button>
+<button class="tab" data-tab="products">إدارة المنتجات</button>
+<button class="tab" data-tab="orders">الطلبات</button>
+<button class="tab" data-tab="ads">الإعلانات</button>
+</div>
+
+<section id="tab-store" class="panel">
+<h2>بيانات المتجر</h2>
+<form id="storeForm" class="formgrid">
+<div class="field"><label>اسم المتجر</label><input id="store_name" required maxlength="100"></div>
+<div class="field"><label>المدينة / المنطقة</label><input id="city"></div>
+<div class="field full"><label>وصف المتجر</label><textarea id="description"></textarea></div>
+<div class="field"><label>العنوان</label><input id="address"></div>
+<div class="field"><label>رقم التواصل</label><input id="phone"></div>
+<div class="field"><label>رابط الشعار (صورة)</label><input id="logo_url" type="url"></div>
+<div class="field"><label>حالة المتجر</label>
+<select id="status">
+<option value="active">مفتوح ومنشور</option>
+<option value="paused">موقوف مؤقتًا</option>
+</select>
+</div>
+<div class="field full"><button>حفظ بيانات المتجر</button></div>
+</form>
+</section>
+
+<section id="tab-products" class="panel" hidden>
+<h2>إضافة منتج</h2>
+<form id="productForm" class="formgrid">
+
+<div class="field">
+<label>اسم المنتج</label>
+<input id="pname" required>
+</div>
+
+<div class="field">
+<label>القسم الرئيسي للمنتج</label>
+<select id="pcategory" required>
+<option value="">اختر القسم</option>
+<option value="ملابس">ملابس وموضة</option>
+<option value="إلكترونيات">إلكترونيات</option>
+<option value="مستلزمات المنزل">مستلزمات المنزل</option>
+<option value="جمال وعناية">جمال وعناية</option>
+<option value="أدوات رياضية">أدوات رياضية</option>
+<option value="أطعمة ومشروبات">أطعمة ومشروبات</option>
+<option value="هدايا وديكورات">هدايا وديكورات</option>
+</select>
+</div>
+
+<div class="field">
+<label>السعر بالجنيه</label>
+<input id="price" type="number" min="0" step=".01" required>
+</div>
+
+<div class="field">
+<label>الكمية المتاحة</label>
+<input id="stock" type="number" min="0" value="1" required>
+</div>
+
+<div class="field">
+<label>رابط صورة المنتج</label>
+<input id="image_url" type="url">
+</div>
+
+<div class="field full">
+<label>الوصف</label>
+<textarea id="pdesc"></textarea>
+</div>
+
+<div class="field full">
+<button>إضافة المنتج</button>
+</div>
+</form>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>المنتج</th>
+<th>السعر</th>
+<th>المخزون</th>
+<th>الحالة</th>
+<th>إجراء</th>
+</tr>
+</thead>
+<tbody id="productsRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="tab-orders" class="panel" hidden>
+<h2>طلبات المتجر</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>رقم</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr>
+</thead>
+<tbody id="ordersRows"></tbody>
+</table>
+</div>
+</section>
+
+<section id="tab-ads" class="panel" hidden>
+<h2>طلب إعلان للمتجر</h2>
+<form id="adForm" class="formgrid">
+<div class="field">
+<label>نوع الباقة</label>
+<select id="plan">
+<option value="basic">أساسية</option>
+<option value="featured">مميزة</option>
+<option value="premium">ذهبية</option>
+</select>
+</div>
+<div class="field">
+<label>مدة الإعلان بالأيام</label>
+<input id="days" type="number" min="1" max="30" value="7">
+</div>
+<div class="field full">
+<label>ملاحظات</label>
+<textarea id="adnotes"></textarea>
+</div>
+<div class="field full"><button>إرسال طلب الإعلان</button></div>
+</form>
+<div id="adsRows"></div>
+</section>
+</div>
+</main>
+
 <script>
 let currentUser,store;
 const $=id=>document.getElementById(id);
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));["store","products","orders","ads"].forEach(x=>$("tab-"+x).hidden=x!==t);}
+
+function showTab(t){
+document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+["store","products","orders","ads"].forEach(x=>$("tab-"+x).hidden=x!==t);
+}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-async function init(){try{if(!db)throw Error("أكمل إعداد Supabase في assets/config.js.");currentUser=await M.user();const profile=await M.profile();$("who").textContent=profile.full_name||currentUser.email;if(profile.role!=="seller"&&profile.role!=="admin"){$("roleWarning").hidden=false;return;}
-$("dashboard").hidden=false;const {data:s,error}=await db.from("stores").select("*").eq("owner_id",currentUser.id).maybeSingle();if(error)throw error;store=s;if(!store){M.msg("لم تنشئ متجرك بعد. اكتب بياناته واحفظها.","info");}else{["store_name","city","description","address","phone","logo_url","status"].forEach(k=>$(k).value=store[k]??(k==="status"?"active":""));}
-await Promise.all([loadProducts(),loadOrders(),loadAds()]);}catch(e){M.msg(e.message,"error");}}
-$("storeForm").onsubmit=async e=>{e.preventDefault();try{const payload={owner_id:currentUser.id};["store_name","city","description","address","phone","logo_url","status"].forEach(k=>payload[k]=$(k).value.trim());const res=store?await db.from("stores").update(payload).eq("id",store.id).select().single():await db.from("stores").insert(payload).select().single();if(res.error)throw res.error;store=res.data;M.msg("تم حفظ بيانات المتجر.","success");}catch(e){M.msg(e.message,"error");}};
-async function loadProducts(){const {data,error}=await db.from("products").select("*").eq("store_id",store?.id||"00000000-0000-0000-0000-000000000000").order("created_at",{ascending:false});if(error)throw error;$("productCount").textContent=data.length;$("productsRows").innerHTML=data.map(p=>`<tr><td>${M.esc(p.name)}</td><td>${M.money(p.price)}</td><td>${p.stock}</td><td>${M.esc(p.status)}</td><td><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></td></tr>`).join("");}
-$("productForm").onsubmit=async e=>{e.preventDefault();try{if(!store)throw Error("احفظ بيانات المتجر أولاً.");const {error}=await db.from("products").insert({store_id:store.id,name:$("pname").value.trim(),price:Number($("price").value),stock:Number($("stock").value),image_url:$("image_url").value.trim()||null,description:$("pdesc").value.trim(),status:"active"});if(error)throw error;e.target.reset();await loadProducts();M.msg("تمت إضافة المنتج.","success");}catch(e){M.msg(e.message,"error");}};
-window.deleteProduct=async id=>{if(!confirm("تأكيد حذف المنتج؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)M.msg(error.message,"error");else loadProducts();};
-async function loadOrders(){if(!store)return;const {data,error}=await db.from("orders").select("id,total,status,created_at").eq("store_id",store.id).order("created_at",{ascending:false});if(error)throw error;$("orderCount").textContent=data.length;$("ordersRows").innerHTML=data.map(o=>`<tr><td>${o.id.slice(0,8)}</td><td>${M.money(o.total)}</td><td>${M.esc(o.status)}</td><td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td></tr>`).join("")||'<tr><td colspan="4">لا توجد طلبات.</td></tr>';}
-async function loadAds(){if(!store)return;const {data,error}=await db.from("ad_campaigns").select("*").eq("store_id",store.id).order("created_at",{ascending:false});if(error)throw error;$("adCount").textContent=data.length;$("adsRows").innerHTML=data.map(a=>`<p class="notice">باقة ${M.esc(a.plan)} — ${M.esc(a.status)} — ${a.days} يوم</p>`).join("")||'<p class="muted">لا توجد طلبات إعلانية.</p>';}
-$("adForm").onsubmit=async e=>{e.preventDefault();try{if(!store)throw Error("أنشئ المتجر أولاً.");const {error}=await db.from("ad_campaigns").insert({store_id:store.id,owner_id:currentUser.id,plan:$("plan").value,days:Number($("days").value),notes:$("adnotes").value,status:"pending"});if(error)throw error;await loadAds();M.msg("تم إرسال طلب الإعلان للمراجعة، ولم يتم تحصيل أي مبلغ.","success");}catch(e){M.msg(e.message,"error");}};
+
+async function init(){
+try{
+if(!db)throw Error("أكمل إعداد Supabase في assets/config.js.");
+currentUser=await M.user();
+const profile=await M.profile();
+$("who").textContent=profile.full_name||currentUser.email;
+
+if(profile.role!=="seller"&&profile.role!=="admin"){
+$("roleWarning").hidden=false;
+return;
+}
+
+$("dashboard").hidden=false;
+
+const {data:s,error}=await db.from("stores").select("*").eq("owner_id",currentUser.id).maybeSingle();
+if(error)throw error;
+store=s;
+
+if(!store){
+M.msg("لم تنشئ متجرك بعد. اكتب بياناته واحفظها.","info");
+}else{
+["store_name","city","description","address","phone","logo_url","status"].forEach(k=>$(k).value=store[k]??(k==="status"?"active":""));
+}
+
+await Promise.all([loadProducts(),loadOrders(),loadAds()]);
+}catch(e){M.msg(e.message,"error");}
+}
+
+$("storeForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+const payload={owner_id:currentUser.id};
+["store_name","city","description","address","phone","logo_url","status"].forEach(k=>payload[k]=$(k).value.trim());
+
+const res=store
+?await db.from("stores").update(payload).eq("id",store.id).select().single()
+:await db.from("stores").insert(payload).select().single();
+
+if(res.error)throw res.error;
+store=res.data;
+M.msg("تم حفظ بيانات المتجر.","success");
+}catch(e){M.msg(e.message,"error");}
+};
+
+async function loadProducts(){
+const {data,error}=await db.from("products").select("*")
+.eq("store_id",store?.id||"00000000-0000-0000-0000-000000000000")
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+$("productCount").textContent=data.length;
+$("productsRows").innerHTML=data.map(p=>`
+<tr>
+<td>${M.esc(p.name)}</td>
+<td>${M.money(p.price)}</td>
+<td>${p.stock}</td>
+<td>${M.esc(p.status)}</td>
+<td><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></td>
+</tr>`).join("");
+}
+
+$("productForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+if(!store)throw Error("احفظ بيانات المتجر أولاً.");
+
+const {error}=await db.from("products").insert({
+store_id:store.id,
+name:$("pname").value.trim(),
+category:$("pcategory").value,
+price:Number($("price").value),
+stock:Number($("stock").value),
+image_url:$("image_url").value.trim()||null,
+description:$("pdesc").value.trim(),
+status:"active"
+});
+
+if(error)throw error;
+
+e.target.reset();
+await loadProducts();
+M.msg("تمت إضافة المنتج للقسم المحدد.","success");
+}catch(e){M.msg(e.message,"error");}
+};
+
+window.deleteProduct=async id=>{
+if(!confirm("تأكيد حذف المنتج؟"))return;
+const {error}=await db.from("products").delete().eq("id",id);
+if(error)M.msg(error.message,"error");
+else loadProducts();
+};
+
+async function loadOrders(){
+if(!store)return;
+const {data,error}=await db.from("orders").select("id,total,status,created_at")
+.eq("store_id",store.id).order("created_at",{ascending:false});
+if(error)throw error;
+
+$("orderCount").textContent=data.length;
+$("ordersRows").innerHTML=data.map(o=>`
+<tr>
+<td>${o.id.slice(0,8)}</td>
+<td>${M.money(o.total)}</td>
+<td>${M.esc(o.status)}</td>
+<td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td>
+</tr>`).join("")||'<tr><td colspan="4">لا توجد طلبات.</td></tr>';
+}
+
+async function loadAds(){
+if(!store)return;
+const {data,error}=await db.from("ad_campaigns").select("*")
+.eq("store_id",store.id).order("created_at",{ascending:false});
+if(error)throw error;
+
+$("adCount").textContent=data.length;
+$("adsRows").innerHTML=data.map(a=>`
+<p class="notice">باقة ${M.esc(a.plan)} — ${M.esc(a.status)} — ${a.days} يوم</p>
+`).join("")||'<p class="muted">لا توجد طلبات إعلانية.</p>';
+}
+
+$("adForm").onsubmit=async e=>{
+e.preventDefault();
+try{
+if(!store)throw Error("أنشئ المتجر أولاً.");
+const {error}=await db.from("ad_campaigns").insert({
+store_id:store.id,
+owner_id:currentUser.id,
+plan:$("plan").value,
+days:Number($("days").value),
+notes:$("adnotes").value,
+status:"pending"
+});
+if(error)throw error;
+await loadAds();
+M.msg("تم إرسال طلب الإعلان للمراجعة، ولم يتم تحصيل أي مبلغ.","success");
+}catch(e){M.msg(e.message,"error");}
+};
+
 init();
-</script></body></html>
+</script>
+</body>
+</html>
