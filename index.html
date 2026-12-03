@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,6 +10,23 @@
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/market-blue.css">
+
+<style>
+/* خلفية مؤقتة للبانر بدون أي صورة قديمة */
+.market-hero{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(53,132,177,.45),transparent 45%),
+    linear-gradient(125deg,#061a30,#0b3654 55%,#12617a);
+}
+.market-hero > img{
+  display:none !important;
+}
+.market-hero .hero-shade{
+  background:linear-gradient(90deg,rgba(3,18,32,.12),rgba(3,18,32,.48));
+}
+</style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/config.js"></script>
@@ -59,14 +77,9 @@
 
 <main>
 
-  <!-- البنر الرئيسي -->
+  <!-- البانر الرئيسي بدون الصورة القديمة -->
   <section class="market-wrap hero-shell">
     <div class="market-hero">
-
-      <img
-        src="assets/hero-market.png"
-        alt="سوق ماتاريا - كل احتياجاتك في مكان واحد"
-      >
 
       <div class="hero-shade"></div>
 
