@@ -1,17 +1,27 @@
+window.MATARIA_SUPABASE_URL =
+  "https://stzfcqwmgtrstmrqpqhe.supabase.co";
 
-// إعدادات الاتصال بمشروع سوق ماتاريا
+window.MATARIA_SUPABASE_ANON_KEY =
+  "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
 
-window.MATARIA_SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+window.db = null;
+window.MATARIA_SUPABASE_ERROR = null;
 
-window.MATARIA_SUPABASE_ANON_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+try {
+  if (!window.supabase) {
+    throw new Error("مكتبة Supabase لم يتم تحميلها.");
+  }
 
-window.db = (
-  window.supabase &&
-  window.MATARIA_SUPABASE_URL.startsWith("https://") &&
-  window.MATARIA_SUPABASE_ANON_KEY.startsWith("sb_publishable_")
-)
-  ? window.supabase.createClient(
-      window.MATARIA_SUPABASE_URL,
-      window.MATARIA_SUPABASE_ANON_KEY
-    )
-  : null;
+  if (typeof window.supabase.createClient !== "function") {
+    throw new Error("مكتبة Supabase غير مكتملة.");
+  }
+
+  window.db = window.supabase.createClient(
+    window.MATARIA_SUPABASE_URL,
+    window.MATARIA_SUPABASE_ANON_KEY
+  );
+
+} catch (error) {
+  window.MATARIA_SUPABASE_ERROR = error.message;
+  console.error("Supabase Error:", error);
+}
