@@ -1,11 +1,158 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدخول والحساب | سوق ماتاريا</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body><header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a><a href="index.html">الرئيسية</a></div></header><main class="container section" style="max-width:650px"><div class="formbox"><h1>حسابك في سوق ماتاريا</h1><div id="notice" class="notice" hidden></div><div class="tabs"><button id="loginTab" class="tab active" type="button">تسجيل الدخول</button><button id="signupTab" class="tab" type="button">حساب جديد</button></div><form id="authForm"><div id="nameField" class="field" hidden><label>الاسم</label><input id="fullName" autocomplete="name"></div><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" minlength="8" required autocomplete="current-password"></div><div id="roleField" class="field" hidden><label>نوع الحساب</label><select id="role"><option value="customer">زبون</option><option value="seller">تاجر</option></select></div><button id="submitBtn" type="submit" style="width:100%;margin-top:16px">دخول</button></form><p class="muted small">كلمة المرور لا تقل عن 8 أحرف. لا تشارك بيانات الدخول مع أي شخص.</p></div></main>
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدخول والحساب | سوق ماتاريا</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container navin">
+    <a class="brand" href="index.html">
+      <span class="brandmark">م</span> سوق ماتاريا
+    </a>
+    <a href="index.html">الرئيسية</a>
+  </div>
+</header>
+
+<main class="container section" style="max-width:650px">
+  <div class="formbox">
+    <h1>حسابك في سوق ماتاريا</h1>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <div class="tabs">
+      <button id="loginTab" class="tab active" type="button">تسجيل الدخول</button>
+      <button id="signupTab" class="tab" type="button">حساب جديد</button>
+    </div>
+
+    <form id="authForm">
+      <div id="nameField" class="field" hidden>
+        <label>الاسم</label>
+        <input id="fullName" autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label>البريد الإلكتروني</label>
+        <input id="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" minlength="8" required autocomplete="current-password">
+      </div>
+
+      <div id="roleField" class="field" hidden>
+        <label>نوع الحساب</label>
+        <select id="role">
+          <option value="customer">زبون</option>
+          <option value="seller">تاجر</option>
+        </select>
+      </div>
+
+      <button id="submitBtn" type="submit" style="width:100%;margin-top:16px">
+        دخول
+      </button>
+    </form>
+
+    <p class="muted small">
+      كلمة المرور لا تقل عن 8 أحرف. لا تشارك بيانات الدخول مع أي شخص.
+    </p>
+  </div>
+</main>
+
 <script>
-let mode="login";const $=id=>document.getElementById(id);
-function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameField").hidden=m!=="signup";$("roleField").hidden=m!=="signup";$("submitBtn").textContent=m==="login"?"دخول":"إنشاء الحساب";}
-$("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
-$("authForm").onsubmit=async e=>{e.preventDefault();try{if(!db)throw Error("أكمل إعداد Supabase أولاً.");$("submitBtn").disabled=true;
- const email=$("email").value.trim(),password=$("password").value;
- if(mode==="signup"){const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:$("fullName").value.trim(),role:$("role").value}}});if(error)throw error;M.msg(data.session?"تم إنشاء الحساب بنجاح.":"تم إنشاء الحساب. راجع بريدك لتأكيده إن كان تأكيد البريد مفعّلًا.","success");}
- else{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;location.href="dashboard.html";}
- }catch(err){M.msg(err.message,"error");}finally{$("submitBtn").disabled=false;}};
-</script></body></html>
+const $ = id => document.getElementById(id);
+let mode = "login";
+
+function showMessage(message, type) {
+  const box = $("notice");
+  box.hidden = false;
+  box.textContent = message;
+  box.style.padding = "12px";
+  box.style.margin = "12px 0";
+  box.style.borderRadius = "8px";
+  box.style.background = type === "success" ? "#e4f6e9" : "#fde8e8";
+  box.style.color = type === "success" ? "#176b35" : "#a32020";
+}
+
+function setMode(value) {
+  mode = value;
+  $("loginTab").classList.toggle("active", value === "login");
+  $("signupTab").classList.toggle("active", value === "signup");
+  $("nameField").hidden = value !== "signup";
+  $("roleField").hidden = value !== "signup";
+  $("fullName").required = value === "signup";
+  $("submitBtn").textContent =
+    value === "login" ? "دخول" : "إنشاء الحساب";
+  $("notice").hidden = true;
+}
+
+$("loginTab").addEventListener("click", () => setMode("login"));
+$("signupTab").addEventListener("click", () => setMode("signup"));
+
+$("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = $("submitBtn");
+  button.disabled = true;
+  button.textContent = "جاري التنفيذ...";
+
+  try {
+    if (!window.db) {
+      throw new Error("الاتصال بقاعدة البيانات غير جاهز. راجع إعدادات Supabase.");
+    }
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (mode === "signup") {
+      const { data, error } = await window.db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: $("fullName").value.trim(),
+            role: $("role").value
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showMessage("تم إنشاء الحساب بنجاح.", "success");
+        setTimeout(() => location.href = "dashboard.html", 1200);
+      } else {
+        showMessage("تم إنشاء الحساب. راجع بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك.", "success");
+      }
+
+    } else {
+      const { data, error } = await window.db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      showMessage("تم تسجيل الدخول بنجاح.", "success");
+      setTimeout(() => location.href = "dashboard.html", 1000);
+    }
+
+  } catch (error) {
+    showMessage(error.message || "حدث خطأ غير متوقع.", "error");
+  } finally {
+    button.disabled = false;
+    button.textContent =
+      mode === "login" ? "دخول" : "إنشاء الحساب";
+  }
+});
+</script>
+
+</body>
+</html>
