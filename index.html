@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,38 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#092844">
 
-<title>سوق ماتاريا | كل احتياجاتك في مكان واحد</title>
+<title>سوق المطرية | كل احتياجاتك في مكان واحد</title>
+<meta name="description" content="اكتشف متاجر ومنتجات سوق المطرية وتسوق احتياجاتك من متاجر منطقتك.">
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/market-blue.css">
 
-<style>
-/* خلفية مؤقتة للبانر بدون أي صورة قديمة */
-.market-hero{
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 80% 20%,rgba(53,132,177,.45),transparent 45%),
-    linear-gradient(125deg,#061a30,#0b3654 55%,#12617a);
-}
-.market-hero > img{
-  display:none !important;
-}
-.market-hero .hero-shade{
-  background:linear-gradient(90deg,rgba(3,18,32,.12),rgba(3,18,32,.48));
-}
-</style>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
 </head>
 
 <body class="home-page">
 
 <div class="market-topline">
   <div class="market-wrap topline-inner">
-    <span>🌤️ المطرية - القاهرة</span>
+    <span>المطرية - تسوق من متاجر منطقتك</span>
     <div>
       <a href="auth.html">إنشاء حساب</a>
       <i></i>
@@ -48,186 +30,121 @@
 
 <header class="market-header">
   <div class="market-wrap header-main">
-
     <a class="market-logo" href="index.html">
-      <span class="logo-cart">🛒</span>
+      <span class="logo-cart" aria-hidden="true">م</span>
       <span>
-        <b>سوق ماتاريا</b>
+        <b>سوق المطرية</b>
         <small>كل احتياجاتك في مكان واحد</small>
       </span>
     </a>
 
     <label class="market-search">
-      <span>⌕</span>
-      <input id="home-search" type="search" placeholder="ابحث عن منتج أو متجر...">
+      <span aria-hidden="true">⌕</span>
+      <input id="home-search" type="search" placeholder="ابحث عن منتج أو متجر..." autocomplete="off">
     </label>
 
-    <a class="seller-link" href="dashboard.html">لوحة التاجر</a>
+    <a class="seller-link" href="dashboard.html">ابدأ البيع</a>
   </div>
 
-  <nav class="market-wrap market-nav">
+  <nav class="market-wrap market-nav" aria-label="القائمة الرئيسية">
     <a href="index.html">الرئيسية</a>
     <a href="#stores">المتاجر</a>
     <a href="#categories">الأقسام</a>
     <a href="#products">المنتجات</a>
     <a href="#ads">الإعلانات</a>
-    <a href="auth.html">حساب جديد / دخول</a>
+    <a href="auth.html">حسابي</a>
   </nav>
 </header>
 
 <main>
 
-  <!-- البانر الرئيسي بدون الصورة القديمة -->
+  <!-- البانر الرئيسي -->
   <section class="market-wrap hero-shell">
     <div class="market-hero">
-
+      <img
+        class="hero-background"
+        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=90"
+        alt="متاجر وتسوق"
+        fetchpriority="high"
+      >
       <div class="hero-shade"></div>
 
       <div class="hero-copy">
         <span class="hero-kicker">أهلاً بيك في سوق منطقتك</span>
-
-        <h1>سوق ماتاريا</h1>
-
-        <h2>كل احتياجاتك من سوق منطقتك</h2>
-
-        <p>اكتشف متاجر ومنتجات المطرية في مكان واحد</p>
-
-        <a class="gold-cta" href="#stores">
-          تصفح المتاجر <b>←</b>
-        </a>
+        <h1>سوق المطرية</h1>
+        <h2>كل احتياجاتك من مكان واحد</h2>
+        <p>اكتشف متاجر ومنتجات منطقتك وتسوق بسهولة.</p>
+        <a class="gold-cta" href="#categories">اكتشف الأقسام <b>←</b></a>
       </div>
 
-      <button class="hero-arrow prev" aria-label="السابق">›</button>
-      <button class="hero-arrow next" aria-label="التالي">‹</button>
-
-      <div class="hero-dots">
+      <div class="hero-dots" aria-hidden="true">
         <span class="active"></span>
-        <span></span>
-        <span></span>
-        <span></span>
       </div>
-
     </div>
   </section>
 
   <!-- شريط العروض -->
   <section class="market-wrap promo-wrap">
     <div class="promo-banner">
-
-      <div class="promo-tag">
-        عروض<br>
-        <strong>مميزة</strong>
-      </div>
-
+      <div class="promo-tag">عروض<br><strong>مميزة</strong></div>
       <div class="promo-copy">
-        <b>عروض خاصة لفترة محدودة!</b>
-        <span>اكتشف الجديد من متاجر سوق ماتاريا</span>
+        <b>اكتشف الجديد في سوق المطرية</b>
+        <span>منتجات ومتاجر متنوعة بالقرب منك</span>
       </div>
-
-      <a href="#products">
-        اكتشف العروض <b>←</b>
-      </a>
-
-      <span class="promo-gift">🎁</span>
-
+      <a href="#products">تصفح المنتجات <b>←</b></a>
+      <span class="promo-gift" aria-hidden="true">✦</span>
     </div>
   </section>
 
   <!-- أقسام السوق -->
   <section class="market-wrap home-section" id="categories">
-
     <div class="market-section-title">
-      <h2>تصفح أقسام السوق</h2>
-
-      <span class="categories-title-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <rect x="2.5" y="2.5" width="8" height="8" rx="2"/>
-          <rect x="13.5" y="2.5" width="8" height="8" rx="2"/>
-          <rect x="2.5" y="13.5" width="8" height="8" rx="2"/>
-          <rect x="13.5" y="13.5" width="8" height="8" rx="2"/>
-        </svg>
-      </span>
+      <div>
+        <h2>تصفح أقسام السوق</h2>
+        <p>اختار القسم وشوف المنتجات المتاحة</p>
+      </div>
+      <span class="categories-title-icon" aria-hidden="true">▦</span>
     </div>
 
     <div class="category-strip">
 
       <a href="category.html?category=ملابس" data-category="ملابس">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M16 3l4 2 3 5-4 2-2-3v12H7V9l-2 3-4-2 3-5 4-2c1 2 3 3 4 3s3-1 4-3z"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="ملابس وموضة" loading="lazy"></b>
         <span>ملابس وموضة</span>
       </a>
 
       <a href="category.html?category=إلكترونيات" data-category="إلكترونيات">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="13" rx="2"/>
-            <path d="M8 21h8M12 16v5"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=85" alt="إلكترونيات" loading="lazy"></b>
         <span>إلكترونيات</span>
       </a>
 
       <a href="category.html?category=مستلزمات%20المنزل" data-category="مستلزمات المنزل">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 11l9-8 9 8"/>
-            <path d="M5 10v11h14V10M9 21v-7h6v7"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=85" alt="مستلزمات المنزل" loading="lazy"></b>
         <span>مستلزمات المنزل</span>
       </a>
 
       <a href="category.html?category=جمال%20وعناية" data-category="جمال وعناية">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 3h6M10 3v5l-4 8a4 4 0 0 0 3.5 5.9h5A4 4 0 0 0 18 16l-4-8V3"/>
-            <path d="M8 15h8"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=85" alt="جمال وعناية" loading="lazy"></b>
         <span>جمال وعناية</span>
       </a>
 
       <a href="category.html?category=أدوات%20رياضية" data-category="أدوات رياضية">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 3l3 6-3 3-3-3 3-6zM3 12l6-3 3 3-3 3-6-3zM21 12l-6-3-3 3 3 3 6-3zM12 21l-3-6 3-3 3 3-3 6z"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=85" alt="أدوات رياضية" loading="lazy"></b>
         <span>أدوات رياضية</span>
       </a>
 
       <a href="category.html?category=أطعمة%20ومشروبات" data-category="أطعمة ومشروبات">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3c3 3 3 7 0 9"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=85" alt="أطعمة ومشروبات" loading="lazy"></b>
         <span>أطعمة ومشروبات</span>
       </a>
 
       <a href="category.html?category=هدايا%20وديكورات" data-category="هدايا وديكورات">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="9" width="18" height="12" rx="2"/>
-            <path d="M12 9v12M3 13h18M12 9H7a2.5 2.5 0 1 1 2.5-2.5L12 9zm0 0h5a2.5 2.5 0 1 0-2.5-2.5L12 9z"/>
-          </svg>
-        </b>
+        <b><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=85" alt="هدايا وديكورات" loading="lazy"></b>
         <span>هدايا وديكورات</span>
       </a>
 
-      <a href="category.html" data-category="">
-        <b>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-          </svg>
-        </b>
+      <a href="category.html" class="all-categories">
+        <b class="all-categories-icon" aria-hidden="true">▦</b>
         <span>جميع الأقسام</span>
       </a>
 
@@ -238,182 +155,169 @@
   <section class="market-wrap featured-layout" id="ads">
 
     <aside class="ad-feature">
-      <div class="ad-head">📣 إعلان مميز</div>
-
+      <div class="ad-head">مساحة إعلانية</div>
       <div class="ad-art">
-        <span>مساحة إعلانك هنا</span>
-        <b>خلّي متجرك<br>قدام كل الناس</b>
-        <small>أعلن في سوق ماتاريا</small>
-        <a href="auth.html">تواصل معنا ←</a>
+        <span>خلّي متجرك ظاهر</span>
+        <b>وصل منتجاتك<br>لعملاء أكتر</b>
+        <small>أعلن في سوق المطرية</small>
+        <a href="auth.html">ابدأ الآن ←</a>
       </div>
     </aside>
 
     <div class="stores-feature" id="stores">
-
       <div class="market-section-title">
-        <h2>متاجر مميزة</h2>
-        <span>🏪</span>
+        <div>
+          <h2>متاجر مميزة</h2>
+          <p>تعرّف على المتاجر الموجودة في السوق</p>
+        </div>
+        <span aria-hidden="true">▤</span>
       </div>
 
       <div id="stores-list" class="market-cards">
         <div class="market-empty">جاري تحميل المتاجر...</div>
       </div>
-
     </div>
   </section>
 
-  <!-- أحدث المنتجات -->
+  <!-- المنتجات -->
   <section class="market-wrap home-section" id="products">
-
     <div class="market-section-title">
-      <h2>أحدث المنتجات</h2>
-      <span>🛍️</span>
+      <div>
+        <h2>أحدث المنتجات</h2>
+        <p>أحدث ما أضافته متاجر سوق المطرية</p>
+      </div>
+      <span aria-hidden="true">▣</span>
     </div>
 
     <div id="products-list" class="market-cards product-cards">
       <div class="market-empty">جاري تحميل المنتجات...</div>
     </div>
-
   </section>
 
 </main>
 
-<!-- الفوتر -->
 <footer class="market-footer">
-
-  <div class="footer-silhouette">
-    ✦　⌂　♜　✦　⌂　♜　✦　⌂　♜　✦
-  </div>
-
+  <div class="footer-silhouette">سوق المطرية</div>
   <div class="market-wrap footer-inner">
-
-    <b>© سوق ماتاريا - جميع الحقوق محفوظة</b>
-
+    <b>© سوق المطرية - جميع الحقوق محفوظة</b>
     <div>
       <a href="index.html">الرئيسية</a>
       <a href="auth.html">تواصل معنا</a>
       <a href="README.md">عن السوق</a>
     </div>
-
   </div>
 </footer>
 
+<nav class="home-mobile-nav" aria-label="تنقل الموبايل">
+  <a href="index.html"><b>⌂</b><span>الرئيسية</span></a>
+  <a href="#categories"><b>▦</b><span>الأقسام</span></a>
+  <a href="#stores"><b>▤</b><span>المتاجر</span></a>
+  <a href="auth.html"><b>♙</b><span>حسابي</span></a>
+</nav>
+
 <script>
-document.addEventListener("DOMContentLoaded", async()=>{
+document.addEventListener("DOMContentLoaded", async () => {
+  const stores = document.querySelector("#stores-list");
+  const products = document.querySelector("#products-list");
+  const search = document.querySelector("#home-search");
 
-  const stores=document.querySelector("#stores-list");
-  const products=document.querySelector("#products-list");
-  const search=document.querySelector("#home-search");
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+  }
 
-  if(!window.db){
-    stores.innerHTML='<div class="market-empty">اربط قاعدة بيانات Supabase من assets/config.js لعرض المتاجر.</div>';
-    products.innerHTML='<div class="market-empty">سيتم عرض المنتجات بعد إعداد قاعدة البيانات.</div>';
+  function money(value) {
+    return Number(value || 0).toLocaleString("ar-EG", {
+      maximumFractionDigits: 2
+    }) + " ج.م";
+  }
+
+  function showError(element, message) {
+    element.innerHTML = '<div class="market-empty">' + safe(message) + '</div>';
+  }
+
+  if (!window.db) {
+    showError(stores, "قاعدة البيانات غير متصلة حاليًا. راجع إعدادات Supabase في assets/config.js.");
+    showError(products, "سيتم عرض المنتجات بعد الاتصال بقاعدة البيانات.");
     return;
   }
 
-  const [sr,pr]=await Promise.all([
+  try {
+    const [storeResult, productResult] = await Promise.all([
+      window.db.from("stores")
+        .select("id,store_name,description,city,logo_url")
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(8),
 
-    db.from("stores")
-      .select("id,store_name,description,city,logo_url")
-      .eq("status","active")
-      .order("created_at",{ascending:false})
-      .limit(8),
+      window.db.from("products")
+        .select("id,store_id,name,description,price,image_url,stock")
+        .eq("status", "active")
+        .gt("stock", 0)
+        .order("created_at", { ascending: false })
+        .limit(12)
+    ]);
 
-    db.from("products")
-      .select("id,store_id,name,description,price,image_url,stock")
-      .eq("status","active")
-      .gt("stock",0)
-      .order("created_at",{ascending:false})
-      .limit(12)
-
-  ]);
-
-  if(sr.error){
-
-    stores.innerHTML=
-      '<div class="market-empty">تعذر تحميل المتاجر: '+
-      safe(sr.error.message)+
-      '</div>';
-
-  }else{
-
-    stores.innerHTML=sr.data.length
-      ? sr.data.map(x=>`
-        <a class="market-card" href="store.html?id=${encodeURIComponent(x.id)}">
-
+    if (storeResult.error) {
+      showError(stores, "تعذر تحميل المتاجر: " + storeResult.error.message);
+    } else {
+      const rows = storeResult.data || [];
+      stores.innerHTML = rows.length ? rows.map(store => `
+        <a class="market-card" href="store.html?id=${encodeURIComponent(store.id)}">
           <div class="market-card-image">
-            ${x.logo_url
-              ? `<img src="${safe(x.logo_url)}" alt="">`
-              : '🏪'}
+            ${store.logo_url
+              ? `<img src="${safe(store.logo_url)}" alt="${safe(store.store_name)}" loading="lazy">`
+              : '<span class="card-placeholder">متجر</span>'}
           </div>
-
           <div class="market-card-info">
-            <b>${safe(x.store_name)}</b>
-            <small>${safe(x.city||"المطرية")}</small>
+            <b>${safe(store.store_name || "متجر")}</b>
+            <small>${safe(store.city || "المطرية")}</small>
             <span class="visit-store">زيارة المتجر ←</span>
           </div>
-
         </a>
-      `).join("")
+      `).join("") : '<div class="market-empty">لا توجد متاجر منشورة حاليًا.</div>';
+    }
 
-      : '<div class="market-empty">لا توجد متاجر منشورة حاليًا.</div>';
-
-  }
-
-  if(pr.error){
-
-    products.innerHTML=
-      '<div class="market-empty">تعذر تحميل المنتجات: '+
-      safe(pr.error.message)+
-      '</div>';
-
-  }else{
-
-    products.innerHTML=pr.data.length
-      ? pr.data.map(x=>`
-        <a class="market-card" href="store.html?id=${encodeURIComponent(x.store_id)}">
-
+    if (productResult.error) {
+      showError(products, "تعذر تحميل المنتجات: " + productResult.error.message);
+    } else {
+      const rows = productResult.data || [];
+      products.innerHTML = rows.length ? rows.map(product => `
+        <a class="market-card" href="store.html?id=${encodeURIComponent(product.store_id)}">
           <div class="market-card-image product-photo">
-            ${x.image_url
-              ? `<img src="${safe(x.image_url)}" alt="">`
-              : '🛍️'}
+            ${product.image_url
+              ? `<img src="${safe(product.image_url)}" alt="${safe(product.name)}" loading="lazy">`
+              : '<span class="card-placeholder">منتج</span>'}
           </div>
-
           <div class="market-card-info">
-            <b>${safe(x.name)}</b>
-            <small>${safe(x.description||"")}</small>
-            <strong>${money(x.price)}</strong>
+            <b>${safe(product.name)}</b>
+            <small>${safe(product.description || "منتج من متاجر سوق المطرية")}</small>
+            <strong>${money(product.price)}</strong>
           </div>
-
         </a>
-      `).join("")
+      `).join("") : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
+    }
 
-      : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
-
+  } catch (error) {
+    showError(stores, "حدث خطأ أثناء تحميل بيانات السوق.");
+    showError(products, "تعذر تحميل المنتجات حاليًا.");
+    console.error(error);
   }
 
-  function safe(v){
-    return String(v??"").replace(/[&<>"']/g,c=>({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[c]));
-  }
+  if (search) {
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLocaleLowerCase("ar");
 
-  function money(v){
-    return Number(v||0).toLocaleString("ar-EG")+" ج.م";
-  }
-
-  search.addEventListener("input",()=>{
-    const q=search.value.trim().toLowerCase();
-
-    document.querySelectorAll(".market-card").forEach(card=>{
-      card.hidden=!card.innerText.toLowerCase().includes(q);
+      document.querySelectorAll(".market-card").forEach(card => {
+        card.hidden = !card.innerText.toLocaleLowerCase("ar").includes(query);
+      });
     });
-  });
-
+  }
 });
 </script>
 
