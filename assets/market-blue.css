@@ -1,5 +1,4 @@
-
-/* الهوية الجديدة لسوق المطرية */
+/* الهوية الرئيسية لسوق المطرية */
 .home-page{
   --navy:#092844;
   --navy2:#123d60;
@@ -8,279 +7,786 @@
   --ink:#102b45;
   --muted:#718196;
   --line:#e2edf3;
+  margin:0;
   background:#f8fbfd;
   color:var(--ink);
+  font-family:Cairo,Arial,sans-serif;
+  overflow-x:hidden;
 }
 
+.home-page *{box-sizing:border-box}
+.home-page a{text-decoration:none}
+.home-page .market-wrap{
+  width:min(1400px,94%);
+  margin-inline:auto;
+}
+
+/* الشريط العلوي */
 .home-page .market-topline{
   background:var(--navy);
   color:#fff;
+  font-size:12px;
+}
+.home-page .topline-inner{
+  min-height:36px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.home-page .topline-inner div{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.home-page .topline-inner a{color:#fff}
+.home-page .topline-inner i{
+  height:15px;
+  border-left:1px solid #ffffff55;
 }
 
+/* الهيدر */
 .home-page .market-header{
   background:#fff;
   color:var(--navy);
   box-shadow:0 4px 18px rgba(9,43,76,.08);
+  position:relative;
+  z-index:10;
 }
-
+.home-page .header-main{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  padding:15px 0;
+}
 .home-page .market-logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
   color:var(--navy);
+  flex-shrink:0;
 }
-
-.home-page .market-logo small{
-  color:var(--muted);
-}
-
 .home-page .logo-cart{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:var(--sky);
   color:var(--blue);
+  font-size:27px;
+  font-weight:900;
 }
-
+.home-page .market-logo b{
+  display:block;
+  font-size:25px;
+  font-weight:900;
+  line-height:1.3;
+}
+.home-page .market-logo small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
 .home-page .market-search{
+  display:flex;
+  align-items:center;
+  width:min(470px,43%);
+  height:47px;
   background:#f0f4f8;
   color:var(--navy);
   border:1px solid var(--line);
+  border-radius:30px;
+  overflow:hidden;
 }
-
 .home-page .market-search span{
-  color:var(--navy);
+  padding:0 15px;
+  color:var(--blue);
+  font-size:27px;
 }
-
 .home-page .market-search input{
+  width:100%;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
   color:var(--ink);
+  font:inherit;
+  font-size:13px;
 }
-
 .home-page .seller-link{
   background:var(--blue);
   color:#fff;
+  padding:11px 20px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:900;
+  white-space:nowrap;
 }
-
 .home-page .market-nav{
+  min-height:45px;
+  display:flex;
+  align-items:center;
+  gap:30px;
   border-top:1px solid var(--line);
+  flex-wrap:wrap;
 }
-
 .home-page .market-nav a{
   color:var(--navy);
+  font-size:13px;
+  font-weight:800;
+  padding:12px 0;
+  transition:.2s;
 }
+.home-page .market-nav a:hover{color:var(--blue)}
 
-.home-page .market-nav a:hover{
-  color:var(--blue);
-}
-
+/* البانر الرئيسي */
+.home-page .hero-shell{padding-top:18px}
 .home-page .market-hero{
+  position:relative;
+  isolation:isolate;
+  height:clamp(300px,34vw,440px);
+  overflow:hidden;
+  border-radius:24px;
   background:var(--navy);
-  box-shadow:0 12px 30px rgba(9,43,76,.12);
+  box-shadow:0 12px 30px rgba(9,43,76,.13);
 }
-
+.home-page .hero-background{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 48%;
+}
 .home-page .hero-shade{
+  position:absolute;
+  inset:0;
+  z-index:-1;
   background:linear-gradient(
     90deg,
-    rgba(5,31,57,.05),
-    rgba(5,31,57,.18) 35%,
-    rgba(5,31,57,.82) 100%
+    rgba(5,31,57,.12) 0%,
+    rgba(5,31,57,.48) 38%,
+    rgba(5,31,57,.91) 100%
   );
 }
-
+.home-page .hero-copy{
+  position:absolute;
+  inset:0 12% 0 12%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:right;
+  color:#fff;
+  max-width:650px;
+}
+.home-page .hero-kicker{
+  display:inline-block;
+  color:#8ee5ef;
+  font-size:14px;
+  font-weight:900;
+}
 .home-page .hero-copy h1{
   color:#fff;
+  font-size:clamp(38px,5vw,66px);
+  line-height:1.2;
+  font-weight:900;
+  margin:12px 0 5px;
 }
-
-.home-page .hero-kicker{
-  color:#8ee5ef;
+.home-page .hero-copy h2{
+  color:#fff;
+  font-size:clamp(21px,2.7vw,34px);
+  font-weight:800;
+  margin:0;
 }
-
+.home-page .hero-copy p{
+  color:#edf7fb;
+  font-size:15px;
+  margin:12px 0 22px;
+}
 .home-page .gold-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
   background:var(--blue);
   color:#fff;
+  padding:12px 25px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 5px 15px #0003;
+  transition:.2s;
 }
-
-.home-page .hero-arrow{
-  background:rgba(9,40,68,.85);
+.home-page .gold-cta:hover{
+  background:#117f98;
+  transform:translateY(-2px);
 }
-
+.home-page .hero-dots{
+  position:absolute;
+  bottom:20px;
+  left:25px;
+  display:flex;
+  gap:8px;
+}
+.home-page .hero-dots span{
+  width:9px;
+  height:9px;
+  border-radius:20px;
+  background:#ffffff88;
+}
 .home-page .hero-dots span.active{
+  width:25px;
   background:#65d4e2;
 }
 
+/* العروض */
+.home-page .promo-wrap{padding-top:17px}
 .home-page .promo-banner{
+  min-height:105px;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  gap:18px;
+  padding:16px 24px;
+  border-radius:17px;
   background:linear-gradient(110deg,#0b3457,#145477);
   color:#fff;
   box-shadow:0 7px 22px rgba(9,43,76,.12);
+  overflow:hidden;
 }
-
 .home-page .promo-tag{
+  flex-shrink:0;
+  padding:8px 20px;
+  border-radius:12px;
   background:var(--blue);
   color:#fff;
+  text-align:center;
+  font-size:19px;
+  font-weight:900;
+  line-height:1.4;
 }
-
+.home-page .promo-tag strong{font-size:25px}
+.home-page .promo-copy{text-align:center}
+.home-page .promo-copy b{
+  display:block;
+  font-size:clamp(17px,2.2vw,26px);
+  font-weight:900;
+}
+.home-page .promo-copy span{
+  display:block;
+  color:#dceef5;
+  font-size:12px;
+  margin-top:4px;
+}
 .home-page .promo-banner>a{
+  flex-shrink:0;
   background:#fff;
   color:var(--navy);
+  border-radius:25px;
+  padding:10px 18px;
+  font-size:12px;
+  font-weight:900;
+}
+.home-page .promo-gift{
+  color:#8ee5ef;
+  font-size:42px;
 }
 
+/* عناوين الأقسام */
+.home-page .home-section{padding-top:32px}
 .home-page .market-section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:17px;
   color:var(--navy);
 }
-
-.home-page .market-section-title span{
+.home-page .market-section-title h2{
+  margin:0;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:900;
+}
+.home-page .market-section-title p{
+  margin:3px 0 0;
+  color:var(--muted);
+  font-size:11px;
+}
+.home-page .market-section-title>span{
   color:var(--blue);
+  font-size:27px;
 }
-
-.home-page .category-strip a{
-  background:#fff;
-  color:var(--navy);
-  border:1px solid var(--line);
-  box-shadow:0 4px 15px rgba(9,43,76,.06);
-}
-
-.home-page .category-strip a:hover,
-.home-page .category-strip a:last-child{
-  background:var(--sky);
-  color:var(--navy);
-  border-color:#b9dce7;
-  transform:translateY(-3px);
-}
-
-.home-page .category-strip b{
-  color:var(--blue);
+.home-page .categories-title-icon{
+  width:42px;
+  height:42px;
   display:grid;
   place-items:center;
+  border-radius:13px;
+  background:var(--sky);
+  color:var(--blue);
+  font-size:23px;
 }
 
-.home-page .category-strip b svg{
-  width:38px;
-  height:38px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+/* بطاقات الأقسام بالصور */
+.home-page .category-strip{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+.home-page .category-strip>a{
+  min-width:0;
+  min-height:155px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:#fff;
+  color:var(--navy);
+  box-shadow:0 4px 15px rgba(9,43,76,.045);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.home-page .category-strip>a:hover{
+  transform:translateY(-4px);
+  border-color:#a9d5e1;
+  box-shadow:0 9px 22px rgba(9,43,76,.09);
+}
+.home-page .category-strip>a>b{
+  display:block;
+  width:100%;
+  height:105px;
+  overflow:hidden;
+  border-radius:12px;
+  background:var(--sky);
+}
+.home-page .category-strip>a>b img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s;
+}
+.home-page .category-strip>a:hover>b img{
+  transform:scale(1.06);
+}
+.home-page .category-strip>a>span{
+  color:var(--navy);
+  font-size:13px;
+  font-weight:900;
+  text-align:center;
+}
+.home-page .category-strip>a.all-categories{
+  background:var(--sky);
+  border-color:#c7e5ed;
+}
+.home-page .category-strip>a .all-categories-icon{
+  display:grid;
+  place-items:center;
+  color:var(--blue);
+  font-size:50px;
+  background:#d9f0f5;
 }
 
+/* المتاجر والإعلانات */
 .home-page .featured-layout{
+  display:grid;
+  grid-template-columns:minmax(220px,28%) minmax(0,1fr);
+  gap:18px;
+  padding-top:32px;
   align-items:stretch;
 }
-
 .home-page .ad-feature{
+  overflow:hidden;
+  border-radius:18px;
   background:var(--navy);
+  color:#fff;
   box-shadow:0 7px 22px rgba(9,43,76,.12);
 }
-
 .home-page .ad-head{
+  padding:13px 17px;
   color:#8ee5ef;
+  font-size:17px;
+  font-weight:900;
 }
-
 .home-page .ad-art{
+  min-height:245px;
+  height:calc(100% - 50px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
   background:linear-gradient(145deg,#0b3457,#159bb2);
   color:#fff;
 }
-
+.home-page .ad-art span{font-size:12px}
+.home-page .ad-art>b{
+  margin:10px 0;
+  font-size:27px;
+  line-height:1.5;
+}
+.home-page .ad-art small{color:#e5f7fa}
 .home-page .ad-art a{
+  margin-top:15px;
+  padding:9px 20px;
+  border-radius:25px;
   background:#fff;
   color:var(--navy);
+  font-size:12px;
+  font-weight:900;
 }
-
 .home-page .stores-feature{
-  background:#fff;
+  min-width:0;
+  padding:17px;
   border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
   box-shadow:0 5px 18px rgba(9,43,76,.05);
 }
+.home-page .stores-feature .market-section-title{margin-bottom:14px}
 
-.home-page .market-card{
-  border:1px solid var(--line);
-  box-shadow:0 4px 14px rgba(9,43,76,.05);
+/* بطاقات المتاجر والمنتجات */
+.home-page .market-cards{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
 }
-
+.home-page .market-card{
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(9,43,76,.05);
+  transition:transform .2s,box-shadow .2s;
+}
+.home-page .market-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 22px rgba(9,43,76,.10);
+}
 .home-page .market-card-image{
+  height:135px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
   background:var(--sky);
   color:var(--blue);
 }
-
+.home-page .market-card-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.home-page .market-card-image.product-photo{height:175px}
+.home-page .card-placeholder{
+  color:var(--blue);
+  font-size:17px;
+  font-weight:900;
+}
+.home-page .market-card-info{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:11px;
+}
 .home-page .market-card-info b{
+  overflow:hidden;
   color:var(--navy);
+  font-size:14px;
+  font-weight:900;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
-
 .home-page .market-card-info small{
+  overflow:hidden;
   color:var(--muted);
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
-
 .home-page .visit-store{
+  margin-top:5px;
+  padding:7px;
+  border-radius:22px;
   background:var(--navy);
   color:#fff;
+  text-align:center;
+  font-size:11px;
+  font-weight:800;
 }
-
+.home-page .product-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-page .product-cards strong{
   color:var(--blue);
+  font-size:16px;
+  font-weight:900;
 }
-
 .home-page .market-empty{
-  border-color:#c8dce7;
+  grid-column:1/-1;
+  padding:23px 15px;
+  border:1px dashed #c8dce7;
+  border-radius:14px;
+  background:#fff;
   color:var(--muted);
+  text-align:center;
+  font-size:12px;
 }
+.home-page [hidden]{display:none!important}
 
+/* الفوتر */
 .home-page .market-footer{
+  margin-top:42px;
   background:var(--navy);
   color:#fff;
 }
-
 .home-page .footer-silhouette{
-  background:var(--navy);
+  padding:15px;
   border-bottom:3px solid var(--blue);
+  background:#0b3457;
   color:#8ee5ef;
+  text-align:center;
+  font-size:18px;
+  font-weight:900;
+}
+.home-page .footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:20px 0;
+}
+.home-page .footer-inner b{font-size:12px}
+.home-page .footer-inner div{
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  font-size:12px;
+}
+.home-page .footer-inner a{color:#fff}
+
+/* شريط الموبايل */
+.home-page .home-mobile-nav{display:none}
+
+/* التابلت */
+@media(max-width:900px){
+  .home-page .header-main{gap:12px}
+  .home-page .market-nav{gap:20px}
+  .home-page .market-cards,
+  .home-page .product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-page .featured-layout{grid-template-columns:1fr}
+  .home-page .ad-art{min-height:200px}
 }
 
-@media(max-width:850px){
-  .home-page .category-strip{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-
+/* الموبايل */
 @media(max-width:600px){
+  .home-page{padding-bottom:65px}
+  .home-page .market-wrap{width:94%}
+
+  .home-page .market-topline{font-size:10px}
+  .home-page .topline-inner{min-height:33px}
+  .home-page .topline-inner div{gap:9px}
+
   .home-page .header-main{
     flex-wrap:wrap;
+    gap:9px;
+    padding:10px 0;
   }
-
-  .home-page .market-logo b{
+  .home-page .logo-cart{
+    width:41px;
+    height:41px;
+    border-radius:12px;
     font-size:23px;
   }
-
+  .home-page .market-logo b{font-size:20px}
+  .home-page .market-logo small{font-size:9px}
+  .home-page .seller-link{
+    margin-right:auto;
+    padding:8px 12px;
+    font-size:10px;
+  }
+  .home-page .market-search{
+    order:3;
+    width:100%;
+    height:41px;
+  }
+  .home-page .market-search input{font-size:11px}
   .home-page .market-nav{
-    gap:16px;
+    gap:17px;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    white-space:nowrap;
+    scrollbar-width:none;
+  }
+  .home-page .market-nav::-webkit-scrollbar{display:none}
+  .home-page .market-nav a{
+    padding:10px 0;
+    font-size:10px;
   }
 
+  .home-page .hero-shell{padding-top:12px}
   .home-page .market-hero{
-    height:260px;
+    height:245px;
+    border-radius:16px;
   }
-
+  .home-page .hero-background{object-position:center}
+  .home-page .hero-shade{
+    background:linear-gradient(
+      0deg,
+      rgba(5,31,57,.94),
+      rgba(5,31,57,.45) 75%,
+      rgba(5,31,57,.2)
+    );
+  }
   .home-page .hero-copy{
-    inset:0 8% 0 8%;
+    inset:0 7%;
+    align-items:center;
+    text-align:center;
   }
-
+  .home-page .hero-kicker{font-size:10px}
   .home-page .hero-copy h1{
+    margin:8px 0 3px;
     font-size:34px;
   }
-
-  .home-page .hero-copy h2{
-    font-size:20px;
+  .home-page .hero-copy h2{font-size:18px}
+  .home-page .hero-copy p{
+    margin:8px 0 13px;
+    font-size:11px;
+  }
+  .home-page .gold-cta{
+    padding:9px 19px;
+    font-size:11px;
+  }
+  .home-page .hero-dots{
+    bottom:12px;
+    left:14px;
   }
 
-  .home-page .hero-copy p{
+  .home-page .promo-wrap{padding-top:12px}
+  .home-page .promo-banner{
+    min-height:95px;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:9px;
+    padding:13px 10px;
+    text-align:center;
+  }
+  .home-page .promo-tag{
+    padding:5px 12px;
     font-size:13px;
   }
+  .home-page .promo-tag strong{font-size:18px}
+  .home-page .promo-copy{flex:1 1 55%}
+  .home-page .promo-copy b{font-size:14px}
+  .home-page .promo-copy span{font-size:9px}
+  .home-page .promo-banner>a{
+    padding:8px 13px;
+    font-size:10px;
+  }
+  .home-page .promo-gift{font-size:24px}
 
+  .home-page .home-section{padding-top:24px}
+  .home-page .market-section-title{margin-bottom:12px}
+  .home-page .market-section-title h2{font-size:17px}
+  .home-page .market-section-title p{font-size:9px}
+  .home-page .categories-title-icon{
+    width:35px;
+    height:35px;
+    font-size:19px;
+  }
+
+  /* صور الأقسام تظهر في صفوف مريحة */
   .home-page .category-strip{
     grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
   }
+  .home-page .category-strip>a{
+    min-height:125px;
+    padding:8px;
+    gap:7px;
+    border-radius:13px;
+  }
+  .home-page .category-strip>a>b{height:82px}
+  .home-page .category-strip>a>span{font-size:10px}
+  .home-page .category-strip>a .all-categories-icon{font-size:40px}
 
   .home-page .featured-layout{
     grid-template-columns:1fr;
+    gap:13px;
+    padding-top:24px;
   }
+  .home-page .ad-feature{min-height:0}
+  .home-page .ad-head{font-size:14px;padding:10px 13px}
+  .home-page .ad-art{
+    min-height:175px;
+    padding:14px;
+  }
+  .home-page .ad-art>b{font-size:23px}
+  .home-page .stores-feature{padding:12px}
+  .home-page .stores-feature .market-section-title h2{font-size:16px}
 
-  .home-page .market-cards{
+  .home-page .market-cards,
+  .home-page .product-cards{
     grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+  .home-page .market-card{border-radius:12px}
+  .home-page .market-card-image{height:115px}
+  .home-page .market-card-image.product-photo{height:135px}
+  .home-page .market-card-info{padding:8px;gap:4px}
+  .home-page .market-card-info b{font-size:11px}
+  .home-page .market-card-info small{font-size:9px}
+  .home-page .visit-store{font-size:9px;padding:6px}
+  .home-page .product-cards strong{font-size:13px}
+
+  .home-page .market-footer{margin-top:28px}
+  .home-page .footer-silhouette{font-size:15px;padding:11px}
+  .home-page .footer-inner{
+    flex-direction:column;
+    text-align:center;
+    padding:16px 0 22px;
+  }
+  .home-page .footer-inner b{font-size:10px}
+  .home-page .footer-inner div{
+    justify-content:center;
+    gap:13px;
+    font-size:10px;
   }
 
-  .home-page .promo-banner{
-    flex-wrap:wrap;
-    text-align:center;
+  .home-page .home-mobile-nav{
+    position:fixed;
+    z-index:100;
+    right:0;
+    bottom:0;
+    left:0;
+    display:flex;
+    justify-content:space-around;
+    padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);
+    background:#fffffff7;
+    box-shadow:0 -3px 15px #0928440b;
   }
-}
+  .home-page .home-mobile-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    color:#718196;
+    font-size:9px;
+    font-weight:800;
+  }
+  .home-page .home-mobile-nav a b{
+    color:var(--blue);
+    font-size:19px;
+    line-height:1.2;
+  }
+  }
