@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 7px;
 <div class="field"><label for="pprice">السعر بالجنيه</label><input id="pprice" type="number" min="0" step="0.01" required></div>
 <div class="field"><label for="pstock">الكمية المتاحة</label><input id="pstock" type="number" min="0" step="1" value="1" required></div>
 <div class="field"><label for="pcategory">القسم الرئيسي</label><select id="pcategory" required><option value="">اختر القسم</option><option>ملابس وموضة</option><option>إلكترونيات</option><option>مستلزمات المنزل</option><option>جمال وعناية</option><option>أدوات رياضية</option><option>أطعمة ومشروبات</option><option>هدايا وديكورات</option><option>أخرى</option></select></div>
-<div class="field"><label for="psubcategory">القسم الفرعي</label><input id="psubcategory" placeholder="اكتب القسم الفرعي"></div>
+<div class="field"><label for="psubcategory">القسم الفرعي</label><select id="psubcategory" required disabled><option value="">اختر القسم الرئيسي أولاً</option></select></div>
 <div class="field"><label for="pdescription">وصف المنتج</label><textarea id="pdescription"></textarea></div>
 <div class="field"><label for="pimages">صور المنتج (حتى 5 صور)</label><input id="pimages" type="file" accept="image/*" multiple><div class="muted">اختر الصور من معرض هاتفك. الحد الأقصى 5 صور.</div></div>
 <div class="actions"><button id="addProduct" type="submit">إضافة المنتج</button></div>
@@ -92,8 +92,12 @@ const categories={
 "هدايا وديكورات":["هدايا","ديكورات","تحف"]
 };
 $("pcategory").addEventListener("change",()=>{
- const sub=categories[$("pcategory").value]||[];
- $("psubcategory").placeholder=sub.length?("أمثلة: "+sub.join("، ")):"اكتب القسم الفرعي";
+ const main=$("pcategory").value;
+ const sub=categories[main]||[];
+ const select=$("psubcategory");
+ select.innerHTML='<option value="">اختر القسم الفرعي</option>'+sub.map(item=>`<option value="${esc(item)}">${esc(item)}</option>`).join("");
+ select.disabled=sub.length===0;
+ if(!sub.length)select.innerHTML='<option value="">لا توجد أقسام فرعية لهذا القسم</option>';
 });
 async function init(){
  try{
@@ -141,9 +145,9 @@ $("productForm").addEventListener("submit",async e=>{
   if(!store)throw new Error("احفظ بيانات المتجر أولاً.");
   const files=[...$("pimages").files];if(files.length>5)throw new Error("يمكنك رفع 5 صور كحد أقصى.");
   const images=files.length?await uploadImages(files):[];
-  const payload={store_id:store.id,owner_id:user.id,name:$("pname").value.trim(),price:Number($("pprice").value),stock:Number($("pstock").value),category:$("pcategory").value,subcategory:$("psubcategory").value.trim()||null,description:$("pdescription").value.trim(),images,status:"active"};
+  const payload={store_id:store.id,owner_id:user.id,name:$("pname").value.trim(),price:Number($("pprice").value),stock:Number($("pstock").value),category:$("pcategory").value,subcategory:$("psubcategory").value,description:$("pdescription").value.trim(),images,status:"active"};
   const {error}=await db.from("products").insert(payload);if(error)throw error;
-  $("productForm").reset();$("pstock").value=1;say("تمت إضافة المنتج بنجاح.");await loadProducts();
+  $("productForm").reset();$("psubcategory").innerHTML='<option value="">اختر القسم الرئيسي أولاً</option>';$("psubcategory").disabled=true;$("pstock").value=1;say("تمت إضافة المنتج بنجاح.");await loadProducts();
  }catch(e2){fail(e2);}finally{b.disabled=false;b.textContent="إضافة المنتج";}
 });
 async function loadProducts(){
