@@ -1,49 +1,652 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092844">
 <title>لوحة التاجر | سوق المطرية</title>
+
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
+
+<style>
+:root{
+  --navy:#092844;
+  --navy2:#123e65;
+  --blue:#159bb2;
+  --light:#f2f6fa;
+  --border:#e3eaf0;
+  --text:#24384b;
+  --muted:#718096;
+  --white:#fff;
+  --radius:16px;
+}
+body{background:var(--light);color:var(--text);font-family:Arial,sans-serif}
+.nav{background:var(--navy);color:white;box-shadow:0 3px 15px #09284420}
+.nav a{color:white}
+.navin{min-height:65px}
+.brand{font-weight:bold;font-size:19px}
+.brandmark{background:white;color:var(--navy);border-radius:10px;padding:7px 11px}
+.container{max-width:1150px;margin:auto;padding-left:15px;padding-right:15px}
+.section{padding-top:25px;padding-bottom:50px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sectionhead h1{color:var(--navy);font-size:26px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}
+.stat{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:19px;box-shadow:0 4px 15px #09284408;color:var(--muted);font-size:14px}
+.stat strong{display:block;color:var(--navy);font-size:27px;margin-top:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:5px 0 13px;margin-bottom:12px}
+.tab{white-space:nowrap;border:1px solid var(--border);background:white;color:var(--navy);border-radius:11px;padding:11px 19px;cursor:pointer;font-weight:bold}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:23px;margin-bottom:18px;box-shadow:0 5px 20px #09284408}
+.panel h2{font-size:19px;color:var(--navy);margin:0 0 20px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:bold;color:#40556b}
+.field input,.field select,.field textarea{
+  width:100%;box-sizing:border-box;border:1px solid #dce5ed;
+  border-radius:10px;padding:12px;background:#fbfdff;
+  color:var(--text);font:inherit;outline:none;min-height:45px
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #159bb21c}
+.field textarea{min-height:95px;resize:vertical}
+button{cursor:pointer}
+.formgrid button,.primary-btn{
+  background:var(--navy);color:white;border:0;border-radius:11px;
+  padding:13px 20px;font-weight:bold;font-size:14px
+}
+.formgrid button:hover,.primary-btn:hover{background:var(--navy2)}
+.secondary{border:1px solid #ffffff55!important;border-radius:9px;padding:9px 13px;background:transparent;color:white}
+.danger{background:#fff0f0;color:#c03939;border:1px solid #ffd6d6;border-radius:8px;padding:7px 12px}
+.tablewrap{width:100%;overflow-x:auto;margin-top:22px}
+table{width:100%;border-collapse:collapse;min-width:680px;background:white}
+th,td{padding:13px 11px;border-bottom:1px solid var(--border);text-align:right;font-size:13px;white-space:nowrap}
+th{background:#f5f8fb;color:var(--navy);font-weight:bold}
+.product-thumb{width:53px;height:53px;object-fit:cover;border-radius:9px;background:#eef2f6}
+.upload-box{border:2px dashed #b9cbd9;background:#f8fbfd;border-radius:14px;padding:20px;text-align:center}
+.upload-box label{display:block;cursor:pointer;color:var(--navy);font-weight:bold}
+.upload-box input{display:none}
+.upload-help{font-size:12px;color:var(--muted);margin-top:8px}
+.preview-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+.preview-item{position:relative;width:85px;height:85px}
+.preview-item img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.preview-item button{position:absolute;top:-7px;left:-7px;background:#c03939;color:white;border:0;border-radius:50%;width:23px;height:23px}
+.notice{padding:13px 16px;border-radius:11px;margin:12px 0;background:#eaf5fb;color:var(--navy);font-size:14px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.status-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#e9f7ef;color:#16834a;font-size:12px}
+.status-off{background:#fff1e8;color:#b65c22}
+.store-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.store-avatar{width:54px;height:54px;border-radius:14px;background:#e9f2f8;color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:bold}
+.loading{opacity:.65;pointer-events:none}
+@media(max-width:700px){
+ .sectionhead h1{font-size:22px}
+ .statgrid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .stat{padding:14px}
+ .stat strong{font-size:23px}
+ .panel{padding:16px}
+ .formgrid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .navin{gap:8px}
+ .brand{font-size:15px}
+ .nav .row{gap:8px}
+ .nav .row a{font-size:12px}
+ .secondary{font-size:12px;padding:8px}
+}
+</style>
 </head>
+
 <body>
-<header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق المطرية</a><div class="row"><a href="index.html">عرض الموقع</a><button data-signout class="secondary">تسجيل الخروج</button></div></div></header>
+
+<header class="nav">
+ <div class="container navin">
+  <a class="brand" href="index.html"><span class="brandmark">م</span> سوق المطرية</a>
+  <div class="row">
+   <a href="index.html">عرض الموقع</a>
+   <button data-signout class="secondary">تسجيل الخروج</button>
+  </div>
+ </div>
+</header>
+
 <main class="container section">
-<div class="sectionhead"><h1>لوحة التاجر</h1><span id="who" class="muted">جارٍ التحقق...</span></div>
-<div id="notice" class="notice" hidden></div><div id="roleWarning" class="empty" hidden>هذه اللوحة مخصصة لحساب التاجر.</div>
-<div id="dashboard" hidden>
-<div class="statgrid"><div class="stat">المنتجات<strong id="productCount">0</strong></div><div class="stat">الطلبات<strong id="orderCount">0</strong></div><div class="stat">الإعلانات<strong id="adCount">0</strong></div><div class="stat">حالة المتجر<strong id="storeStatus">—</strong></div></div>
-<div class="tabs"><button class="tab active" data-tab="store">إدارة المتجر</button><button class="tab" data-tab="products">إدارة المنتجات</button><button class="tab" data-tab="orders">الطلبات</button><button class="tab" data-tab="ads">الإعلانات</button></div>
-<section id="tab-store" class="panel"><h2>بيانات المتجر</h2><form id="storeForm" class="formgrid">
-<div class="field"><label>اسم المتجر</label><input id="store_name" required maxlength="100"></div><div class="field"><label>المدينة / المنطقة</label><input id="city"></div><div class="field full"><label>وصف المتجر</label><textarea id="description"></textarea></div><div class="field"><label>العنوان</label><input id="address"></div><div class="field"><label>رقم التواصل</label><input id="phone"></div><div class="field"><label>رابط الشعار (صورة)</label><input id="logo_url" type="url"></div><div class="field"><label>حالة المتجر</label><select id="status"><option value="active">مفتوح ومنشور</option><option value="paused">موقوف مؤقتًا</option></select></div><div class="field full"><button>حفظ بيانات المتجر</button></div>
-</form></section>
-<section id="tab-products" class="panel" hidden><h2>إضافة منتج</h2><form id="productForm" class="formgrid">
-<div class="field"><label>اسم المنتج</label><input id="pname" required></div>
-<div class="field"><label>القسم الرئيسي للمنتج</label><select id="pcategory" required><option value="">اختر القسم</option><option value="ملابس">ملابس وموضة</option><option value="إلكترونيات">إلكترونيات</option><option value="مستلزمات المنزل">مستلزمات المنزل</option><option value="جمال وعناية">جمال وعناية</option><option value="أدوات رياضية">أدوات رياضية</option><option value="أطعمة ومشروبات">أطعمة ومشروبات</option><option value="هدايا وديكورات">هدايا وديكورات</option></select></div>
-<div class="field"><label>القسم الفرعي للمنتج</label><select id="psubcategory" required disabled><option value="">اختر القسم الرئيسي أولاً</option></select></div>
-<div class="field"><label>السعر بالجنيه</label><input id="price" type="number" min="0" step=".01" required></div><div class="field"><label>الكمية المتاحة</label><input id="stock" type="number" min="0" value="1" required></div><div class="field"><label>رابط صورة المنتج</label><input id="image_url" type="url"></div><div class="field full"><label>الوصف</label><textarea id="pdesc"></textarea></div><div class="field full"><button>إضافة المنتج</button></div>
-</form>
-<div class="tablewrap"><table><thead><tr><th>المنتج</th><th>القسم</th><th>القسم الفرعي</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="productsRows"></tbody></table></div>
-</section>
-<section id="tab-orders" class="panel" hidden><h2>طلبات المتجر</h2><div class="tablewrap"><table><thead><tr><th>رقم</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="ordersRows"></tbody></table></div></section>
-<section id="tab-ads" class="panel" hidden><h2>طلب إعلان للمتجر</h2><form id="adForm" class="formgrid"><div class="field"><label>نوع الباقة</label><select id="plan"><option value="basic">أساسية</option><option value="featured">مميزة</option><option value="premium">ذهبية</option></select></div><div class="field"><label>مدة الإعلان بالأيام</label><input id="days" type="number" min="1" max="30" value="7"></div><div class="field full"><label>ملاحظات</label><textarea id="adnotes"></textarea></div><div class="field full"><button>إرسال طلب الإعلان</button></div></form><div id="adsRows"></div></section>
-</div></main>
+
+ <div class="sectionhead">
+  <div>
+   <h1>لوحة التاجر</h1>
+   <span class="muted">إدارة متجرك ومنتجاتك من مكان واحد</span>
+  </div>
+  <span id="who" class="muted">جارٍ التحقق...</span>
+ </div>
+
+ <div id="notice" class="notice" hidden></div>
+ <div id="roleWarning" class="empty" hidden>هذه اللوحة مخصصة لحساب التاجر.</div>
+
+ <div id="dashboard" hidden>
+
+  <div class="statgrid">
+   <div class="stat">المنتجات<strong id="productCount">0</strong></div>
+   <div class="stat">الطلبات<strong id="orderCount">0</strong></div>
+   <div class="stat">الإعلانات<strong id="adCount">0</strong></div>
+   <div class="stat">حالة المتجر<strong id="storeStatus">—</strong></div>
+  </div>
+
+  <div class="tabs">
+   <button class="tab active" data-tab="store">إدارة المتجر</button>
+   <button class="tab" data-tab="products">إدارة المنتجات</button>
+   <button class="tab" data-tab="orders">الطلبات</button>
+   <button class="tab" data-tab="ads">الإعلانات</button>
+  </div>
+
+  <section id="tab-store" class="panel">
+   <div class="store-head">
+    <div class="store-avatar">م</div>
+    <div>
+     <h2 style="margin:0 0 5px">بيانات المتجر</h2>
+     <span class="muted">حدّث معلومات متجرك وبيانات التواصل</span>
+    </div>
+   </div>
+
+   <form id="storeForm" class="formgrid">
+    <div class="field">
+     <label>اسم المتجر</label>
+     <input id="store_name" required maxlength="100">
+    </div>
+    <div class="field">
+     <label>المدينة / المنطقة</label>
+     <input id="city">
+    </div>
+    <div class="field full">
+     <label>وصف المتجر</label>
+     <textarea id="description"></textarea>
+    </div>
+    <div class="field">
+     <label>العنوان</label>
+     <input id="address">
+    </div>
+    <div class="field">
+     <label>رقم التواصل</label>
+     <input id="phone" type="tel">
+    </div>
+    <div class="field">
+     <label>رابط الشعار</label>
+     <input id="logo_url" type="url">
+    </div>
+    <div class="field">
+     <label>حالة المتجر</label>
+     <select id="status">
+      <option value="active">مفتوح ومنشور</option>
+      <option value="paused">موقوف مؤقتًا</option>
+     </select>
+    </div>
+    <div class="field full">
+     <button type="submit">حفظ بيانات المتجر</button>
+    </div>
+   </form>
+  </section>
+
+  <section id="tab-products" class="panel" hidden>
+   <h2>إضافة منتج جديد</h2>
+
+   <form id="productForm" class="formgrid">
+
+    <div class="field">
+     <label>اسم المنتج</label>
+     <input id="pname" required maxlength="150" placeholder="مثال: تيشيرت رجالي">
+    </div>
+
+    <div class="field">
+     <label>القسم الرئيسي</label>
+     <select id="pcategory" required>
+      <option value="">اختر القسم</option>
+      <option value="ملابس">ملابس وموضة</option>
+      <option value="إلكترونيات">إلكترونيات</option>
+      <option value="مستلزمات المنزل">مستلزمات المنزل</option>
+      <option value="جمال وعناية">جمال وعناية</option>
+      <option value="أدوات رياضية">أدوات رياضية</option>
+      <option value="أطعمة ومشروبات">أطعمة ومشروبات</option>
+      <option value="هدايا وديكورات">هدايا وديكورات</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>القسم الفرعي</label>
+     <select id="psubcategory" required disabled>
+      <option value="">اختر القسم الرئيسي أولاً</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>السعر بالجنيه</label>
+     <input id="price" type="number" min="0" step=".01" required>
+    </div>
+
+    <div class="field">
+     <label>الكمية المتاحة</label>
+     <input id="stock" type="number" min="0" value="1" required>
+    </div>
+
+    <div class="field full">
+     <label>صور المنتج</label>
+     <div class="upload-box">
+      <label for="productImages">
+       <span style="font-size:27px">＋</span>
+       <div>اختيار صور من الموبايل</div>
+      </label>
+      <input id="productImages" type="file" accept="image/*" multiple>
+      <div class="upload-help">يمكنك اختيار حتى 5 صور، بحد أقصى 5 ميجابايت للصورة الواحدة.</div>
+      <div id="imagePreview" class="preview-grid"></div>
+     </div>
+    </div>
+
+    <div class="field full">
+     <label>وصف المنتج</label>
+     <textarea id="pdesc" placeholder="اكتب تفاصيل المنتج..."></textarea>
+    </div>
+
+    <div class="field full">
+     <button id="addProductBtn" type="submit">إضافة المنتج</button>
+    </div>
+   </form>
+
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>الصورة</th>
+       <th>المنتج</th>
+       <th>القسم</th>
+       <th>القسم الفرعي</th>
+       <th>السعر</th>
+       <th>المخزون</th>
+       <th>الحالة</th>
+       <th>إجراء</th>
+      </tr>
+     </thead>
+     <tbody id="productsRows"></tbody>
+    </table>
+   </div>
+  </section>
+
+  <section id="tab-orders" class="panel" hidden>
+   <h2>طلبات المتجر</h2>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr><th>رقم الطلب</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr>
+     </thead>
+     <tbody id="ordersRows"></tbody>
+    </table>
+   </div>
+  </section>
+
+  <section id="tab-ads" class="panel" hidden>
+   <h2>طلب إعلان للمتجر</h2>
+   <form id="adForm" class="formgrid">
+    <div class="field">
+     <label>نوع الباقة</label>
+     <select id="plan">
+      <option value="basic">أساسية</option>
+      <option value="featured">مميزة</option>
+      <option value="premium">ذهبية</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>مدة الإعلان بالأيام</label>
+     <input id="days" type="number" min="1" max="30" value="7">
+    </div>
+    <div class="field full">
+     <label>ملاحظات</label>
+     <textarea id="adnotes"></textarea>
+    </div>
+    <div class="field full">
+     <button type="submit">إرسال طلب الإعلان</button>
+    </div>
+   </form>
+   <div id="adsRows"></div>
+  </section>
+
+ </div>
+</main>
+
 <script>
-let currentUser,store;const $=id=>document.getElementById(id);
-const CATEGORY_SUBS={"ملابس":["ملابس رجالي","ملابس حريمي","ملابس أطفال","أحذية","شنط","إكسسوارات"],"إلكترونيات":["موبايلات","سماعات","لابتوبات","شاشات","إكسسوارات","أجهزة ذكية"],"مستلزمات المنزل":["أدوات المطبخ","أجهزة منزلية","ديكور","مفروشات","تنظيم المنزل","إضاءة"],"جمال وعناية":["عناية بالبشرة","العناية بالشعر","عطور","مكياج","مستلزمات تجميل","عناية شخصية"],"أدوات رياضية":["أدوات الجيم","ملابس رياضية","كرة قدم","معدات تدريب","دراجات","إكسسوارات"],"أطعمة ومشروبات":["خضار وفواكه","مشروبات","مخبوزات","منتجات ألبان","حلويات","مواد غذائية"],"هدايا وديكورات":["هدايا","ديكورات","ورود","تحف","إكسسوارات منزلية","مناسبات"]};
-function fillSubcategories(){const values=CATEGORY_SUBS[$("pcategory").value]||[];const sub=$("psubcategory");sub.innerHTML='<option value="">اختر القسم الفرعي</option>'+values.map(v=>'<option value="'+M.esc(v)+'">'+M.esc(v)+'</option>').join("");sub.disabled=!values.length;}
+"use strict";
+
+let currentUser=null;
+let store=null;
+let selectedImages=[];
+
+const $=id=>document.getElementById(id);
+
+const CATEGORY_SUBS={
+ "ملابس":["ملابس رجالي","ملابس حريمي","ملابس أطفال","أحذية","شنط","إكسسوارات"],
+ "إلكترونيات":["موبايلات","سماعات","لابتوبات","شاشات","إكسسوارات","أجهزة ذكية"],
+ "مستلزمات المنزل":["أدوات المطبخ","أجهزة منزلية","ديكور","مفروشات","تنظيم المنزل","إضاءة"],
+ "جمال وعناية":["عناية بالبشرة","العناية بالشعر","عطور","مكياج","مستلزمات تجميل","عناية شخصية"],
+ "أدوات رياضية":["أدوات الجيم","ملابس رياضية","كرة قدم","معدات تدريب","دراجات","إكسسوارات"],
+ "أطعمة ومشروبات":["خضار وفواكه","مشروبات","مخبوزات","منتجات ألبان","حلويات","مواد غذائية"],
+ "هدايا وديكورات":["هدايا","ديكورات","ورود","تحف","إكسسوارات منزلية","مناسبات"]
+};
+
+function message(text,type="info"){
+ M.msg(text,type);
+}
+
+function fillSubcategories(){
+ const values=CATEGORY_SUBS[$("pcategory").value]||[];
+ const sub=$("psubcategory");
+ sub.innerHTML='<option value="">اختر القسم الفرعي</option>'+
+ values.map(v=>`<option value="${M.esc(v)}">${M.esc(v)}</option>`).join("");
+ sub.disabled=!values.length;
+}
 $("pcategory").addEventListener("change",fillSubcategories);
-function showTab(t){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));["store","products","orders","ads"].forEach(x=>$("tab-"+x).hidden=x!==t);}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-async function init(){try{if(!db)throw Error("أكمل إعداد Supabase في assets/config.js.");currentUser=await M.user();const profile=await M.profile();$("who").textContent=profile.full_name||currentUser.email;if(profile.role!=="seller"&&profile.role!=="admin"){$("roleWarning").hidden=false;return;}$("dashboard").hidden=false;const {data:s,error}=await db.from("stores").select("*").eq("owner_id",currentUser.id).maybeSingle();if(error)throw error;store=s;if(!store){M.msg("لم تنشئ متجرك بعد. اكتب بياناته واحفظها.","info");}else{["store_name","city","description","address","phone","logo_url","status"].forEach(k=>$(k).value=store[k]??(k==="status"?"active":""));}await Promise.all([loadProducts(),loadOrders(),loadAds()]);}catch(e){M.msg(e.message,"error");}}
-$("storeForm").onsubmit=async e=>{e.preventDefault();try{const payload={owner_id:currentUser.id};["store_name","city","description","address","phone","logo_url","status"].forEach(k=>payload[k]=$(k).value.trim());const res=store?await db.from("stores").update(payload).eq("id",store.id).select().single():await db.from("stores").insert(payload).select().single();if(res.error)throw res.error;store=res.data;M.msg("تم حفظ بيانات المتجر.","success");}catch(e){M.msg(e.message,"error");}};
-async function loadProducts(){const {data,error}=await db.from("products").select("*").eq("store_id",store?.id||"00000000-0000-0000-0000-000000000000").order("created_at",{ascending:false});if(error)throw error;$("productCount").textContent=data.length;$("productsRows").innerHTML=data.map(p=>`<tr><td>${M.esc(p.name)}</td><td>${M.esc(p.category||"—")}</td><td>${M.esc(p.subcategory||"—")}</td><td>${M.money(p.price)}</td><td>${p.stock}</td><td>${M.esc(p.status)}</td><td><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></td></tr>`).join("");}
-$("productForm").onsubmit=async e=>{e.preventDefault();try{if(!store)throw Error("احفظ بيانات المتجر أولاً.");if(!$("pcategory").value||!$("psubcategory").value)throw Error("اختر القسم الرئيسي والقسم الفرعي للمنتج.");const {error}=await db.from("products").insert({store_id:store.id,name:$("pname").value.trim(),category:$("pcategory").value,subcategory:$("psubcategory").value,price:Number($("price").value),stock:Number($("stock").value),image_url:$("image_url").value.trim()||null,description:$("pdesc").value.trim(),status:"active"});if(error)throw error;e.target.reset();$("psubcategory").innerHTML='<option value="">اختر القسم الرئيسي أولاً</option>';$("psubcategory").disabled=true;await loadProducts();M.msg("تمت إضافة المنتج للقسم والنوع المحددين.","success");}catch(e){M.msg(e.message,"error");}};
-window.deleteProduct=async id=>{if(!confirm("تأكيد حذف المنتج؟"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)M.msg(error.message,"error");else loadProducts();};
-async function loadOrders(){if(!store)return;const {data,error}=await db.from("orders").select("id,total,status,created_at").eq("store_id",store.id).order("created_at",{ascending:false});if(error)throw error;$("orderCount").textContent=data.length;$("ordersRows").innerHTML=data.map(o=>`<tr><td>${o.id.slice(0,8)}</td><td>${M.money(o.total)}</td><td>${M.esc(o.status)}</td><td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td></tr>`).join("")||'<tr><td colspan="4">لا توجد طلبات.</td></tr>';}
-async function loadAds(){if(!store)return;const {data,error}=await db.from("ad_campaigns").select("*").eq("store_id",store.id).order("created_at",{ascending:false});if(error)throw error;$("adCount").textContent=data.length;$("adsRows").innerHTML=data.map(a=>`<p class="notice">باقة ${M.esc(a.plan)} — ${M.esc(a.status)} — ${a.days} يوم</p>`).join("")||'<p class="muted">لا توجد طلبات إعلانية.</p>';}
-$("adForm").onsubmit=async e=>{e.preventDefault();try{if(!store)throw Error("أنشئ المتجر أولاً.");const {error}=await db.from("ad_campaigns").insert({store_id:store.id,owner_id:currentUser.id,plan:$("plan").value,days:Number($("days").value),notes:$("adnotes").value,status:"pending"});if(error)throw error;await loadAds();M.msg("تم إرسال طلب الإعلان للمراجعة، ولم يتم تحصيل أي مبلغ.","success");}catch(e){M.msg(e.message,"error");}};
-init();
-</script></body></html>
+
+function showTab(tab){
+ document.querySelectorAll("[data-tab]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===tab);
+ });
+ ["store","products","orders","ads"].forEach(x=>{
+  $("tab-"+x).hidden=x!==tab;
+ });
+}
+document.querySelectorAll("[data-tab]").forEach(b=>{
+ b.addEventListener("click",()=>showTab(b.dataset.tab));
+});
+
+function statusLabel(status){
+ const names={
+  active:"نشط",
+  pending:"قيد المراجعة",
+  paused:"متوقف",
+  accepted:"تم القبول",
+  processing:"قيد التجهيز",
+  shipped:"تم الشحن",
+  completed:"مكتمل",
+  cancelled:"ملغي"
+ };
+ return names[status]||status||"—";
+}
+
+async function init(){
+ try{
+  if(!window.db) throw Error("تأكد من إعداد Supabase في assets/config.js");
+
+  currentUser=await M.user();
+  const profile=await M.profile();
+
+  $("who").textContent=profile.full_name||currentUser.email;
+
+  if(profile.role!=="seller"&&profile.role!=="admin"){
+   $("roleWarning").hidden=false;
+   return;
+  }
+
+  $("dashboard").hidden=false;
+
+  const {data,error}=await db.from("stores")
+   .select("*")
+   .eq("owner_id",currentUser.id)
+   .maybeSingle();
+
+  if(error) throw error;
+  store=data;
+
+  if(store){
+   ["store_name","city","description","address","phone","logo_url","status"]
+    .forEach(k=>{
+     $(k).value=store[k]??(k==="status"?"active":"");
+    });
+   $("storeStatus").textContent=statusLabel(store.status);
+  }else{
+   $("storeStatus").textContent="غير منشور";
+   message("أنشئ بيانات متجرك أولاً قبل إضافة المنتجات.","info");
+  }
+
+  await Promise.all([loadProducts(),loadOrders(),loadAds()]);
+
+ }catch(e){
+  message(e.message,"error");
+ }
+}
+
+$("storeForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=e.submitter;
+ btn.disabled=true;
+ try{
+  const payload={owner_id:currentUser.id};
+  ["store_name","city","description","address","phone","logo_url","status"]
+   .forEach(k=>payload[k]=$(k).value.trim());
+
+  const res=store
+   ?await db.from("stores").update(payload).eq("id",store.id).select().single()
+   :await db.from("stores").insert(payload).select().single();
+
+  if(res.error) throw res.error;
+
+  store=res.data;
+  $("storeStatus").textContent=statusLabel(store.status);
+  message("تم حفظ بيانات المتجر بنجاح.","success");
+
+  await loadProducts();
+  await loadOrders();
+  await loadAds();
+
+ }catch(e){
+  message(e.message,"error");
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+function renderPreview(){
+ const box=$("imagePreview");
+ box.innerHTML="";
+
+ selectedImages.forEach((file,index)=>{
+  const url=URL.createObjectURL(file);
+  const item=document.createElement("div");
+  item.className="preview-item";
+
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="معاينة صورة المنتج";
+
+  const remove=document.createElement("button");
+  remove.type="button";
+  remove.textContent="×";
+  remove.addEventListener("click",()=>{
+   selectedImages.splice(index,1);
+   renderPreview();
+  });
+
+  item.append(img,remove);
+  box.appendChild(item);
+ });
+}
+
+$("productImages").addEventListener("change",e=>{
+ const files=Array.from(e.target.files||[]);
+ const valid=[];
+
+ for(const file of files){
+  if(!file.type.startsWith("image/")){
+   message("اختر ملفات صور فقط.","error");
+   continue;
+  }
+  if(file.size>5*1024*1024){
+   message("حجم الصورة أكبر من 5 ميجابايت.","error");
+   continue;
+  }
+  valid.push(file);
+ }
+
+ if(selectedImages.length+valid.length>5){
+  message("الحد الأقصى هو 5 صور للمنتج الواحد.","error");
+ }else{
+  selectedImages.push(...valid);
+ }
+
+ e.target.value="";
+ renderPreview();
+});
+
+async function uploadProductImages(){
+ const urls=[];
+
+ for(const file of selectedImages){
+  const extension=(file.name.split(".").pop()||"jpg")
+   .toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+
+  const path=
+   `${currentUser.id}/${store.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+
+  const {error}=await db.storage
+   .from("product-images")
+   .upload(path,file,{
+    cacheControl:"3600",
+    upsert:false,
+    contentType:file.type
+   });
+
+  if(error) throw error;
+
+  const {data}=db.storage
+   .from("product-images")
+   .getPublicUrl(path);
+
+  if(!data?.publicUrl) throw Error("تعذر الحصول على رابط الصورة.");
+
+  urls.push(data.publicUrl);
+ }
+
+ return urls;
+}
+
+function productImage(images){
+ const url=Array.isArray(images)?images[0]:null;
+ if(!url) return "assets/placeholder.svg";
+ return url;
+}
+
+async function loadProducts(){
+ if(!store){
+  $("productCount").textContent="0";
+  $("productsRows").innerHTML='<tr><td colspan="8" class="empty">احفظ بيانات المتجر أولاً.</td></tr>';
+  return;
+ }
+
+ const {data,error}=await db.from("products")
+  .select("*")
+  .eq("store_id",store.id)
+  .order("created_at",{ascending:false});
+
+ if(error) throw error;
+
+ $("productCount").textContent=data.length;
+
+ $("productsRows").innerHTML=data.map(p=>`
+  <tr>
+   <td><img class="product-thumb" src="${M.esc(productImage(p.images))}" alt="" onerror="this.src='assets/placeholder.svg'"></td>
+   <td>${M.esc(p.name)}</td>
+   <td>${M.esc(p.category||"—")}</td>
+   <td>${M.esc(p.subcategory||"—")}</td>
+   <td>${M.money(p.price)}</td>
+   <td>${Number(p.stock??0)}</td>
+   <td><span class="status-pill">${M.esc(statusLabel(p.status))}</span></td>
+   <td><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></td>
+  </tr>
+ `).join("")||'<tr><td colspan="8" class="empty">لم تضف منتجات حتى الآن.</td></tr>';
+}
+
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const btn=$("addProductBtn");
+ btn.disabled=true;
+ btn.textContent="جارٍ إضافة المنتج...";
+
+ try{
+  if(!store) throw Error("احفظ بيانات المتجر أولاً.");
+  if(!$("pcategory").value||!$("psubcategory").value){
+   throw Error("اختر القسم الرئيسي والقسم الفرعي.");
+  }
+  if(!selectedImages.length){
+   throw Error("اختر صورة واحدة على الأقل للمنتج.");
+  }
+
+  const imageUrls=await uploadProductImages();
+
+  const payload={
+   store_id:store.id,
+   owner_id:currentUser.id,
+   name:$("pname").value.trim(),
+   category:$("pcategory").value,
+   subcategory:$("psubcategory").value,
+   price:Number($("price").value),
+   stock:Number($("stock").value),
+   images:imageUrls,
+   description:$("pdesc").value.trim(),
+   status:"active"
+  };
+
+  const {error}=await db.from("products").insert(payload);
+  if(error) throw error;
+
+  e.target.reset();
+  selectedImages=[];
+  renderPreview();
+  $("psubcategory").innerHTML='<option value="">اختر القسم الرئيسي أولاً</option>';
+  $("psubcategory").disabled=true;
+
+  await loadProducts();
+  message("تم رفع الصور وإضافة المنتج بنجاح.","success");
+
+ }catch(e){
+  message(e.message,"error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="إضافة المنتج";
+ }
+});
+
+window.deleteProduct=async id=>{
+ if(!confirm("هل أنت متأكد من حذف المنتج؟")) return;
+
+ try{
+  const {error}=await db.from("products")
+   .delete().eq("id",id).eq("store_id",store.id);
+
+  if(error) throw error;
+
+  await loadProducts();
+  message("تم حذف المنتج.","success");
+ }catch(e){
+  message(e.message,"error");
+ }
+};
+
+async function loadOrders(){
+ if(!store){
+  $("ordersRows").innerHTML='<tr><td colspan="4">لا توجد طلبات.</td></tr>';
+  return;
+ }
+
+ const {data,error}=await db.from("orders")
+  .select("id,total,status,created_at")
+  .eq("store_id",store.id)
+  .order("created_at",{ascending:false});
+
+ if(error) throw error;
+
+ $("orderCount").textContent=data.length;
+
+ $("ordersRows").innerHTML=data.map(o=>`
+  <tr>
+   <td>${M.esc(o.id.slice(0,8))}</td>
+   <td>${M.money(o.total)}</td>
+   <td>${M.esc(statusLabel(o.status))}</td>
+   <td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td>
+  </tr>
+ `).join("")||'<tr><td cols
