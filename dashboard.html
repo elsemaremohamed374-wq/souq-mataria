@@ -145,7 +145,7 @@ $("productForm").addEventListener("submit",async e=>{
   if(!store)throw new Error("احفظ بيانات المتجر أولاً.");
   const files=[...$("pimages").files];if(files.length>5)throw new Error("يمكنك رفع 5 صور كحد أقصى.");
   const images=files.length?await uploadImages(files):[];
-  const payload={store_id:store.id,owner_id:user.id,name:$("pname").value.trim(),price:Number($("pprice").value),stock:Number($("pstock").value),category:$("pcategory").value,subcategory:$("psubcategory").value,description:$("pdescription").value.trim(),images,status:"active"};
+  const payload={store_id:store.id,owner_id:user.id,name:$("pname").value.trim(),price:Number($("pprice").value),stock:Number($("pstock").value),category:$("pcategory").value,subcategory:$("psubcategory").value,description:$("pdescription").value.trim(),images,status:"published"};
   const {error}=await db.from("products").insert(payload);if(error)throw error;
   $("productForm").reset();$("psubcategory").innerHTML='<option value="">اختر القسم الرئيسي أولاً</option>';$("psubcategory").disabled=true;$("pstock").value=1;say("تمت إضافة المنتج بنجاح.");await loadProducts();
  }catch(e2){fail(e2);}finally{b.disabled=false;b.textContent="إضافة المنتج";}
