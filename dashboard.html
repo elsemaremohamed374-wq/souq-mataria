@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -14,26 +13,21 @@
 
 <style>
 :root{
-  --navy:#092844;
-  --navy2:#123e65;
-  --blue:#159bb2;
-  --light:#f2f6fa;
-  --border:#e3eaf0;
-  --text:#24384b;
-  --muted:#718096;
-  --white:#fff;
-  --radius:16px;
+ --navy:#092844;--navy2:#123e65;--blue:#159bb2;
+ --light:#f2f6fa;--border:#e3eaf0;--text:#24384b;
+ --muted:#718096;--white:#fff;--radius:16px
 }
-body{background:var(--light);color:var(--text);font-family:Arial,sans-serif}
+*{box-sizing:border-box}
+body{background:var(--light);color:var(--text);font-family:Arial,sans-serif;margin:0}
 .nav{background:var(--navy);color:white;box-shadow:0 3px 15px #09284420}
-.nav a{color:white}
-.navin{min-height:65px}
+.navin{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav a{color:white;text-decoration:none}
 .brand{font-weight:bold;font-size:19px}
 .brandmark{background:white;color:var(--navy);border-radius:10px;padding:7px 11px}
 .container{max-width:1150px;margin:auto;padding-left:15px;padding-right:15px}
 .section{padding-top:25px;padding-bottom:50px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.sectionhead h1{color:var(--navy);font-size:26px;margin:0}
+.sectionhead h1{color:var(--navy);font-size:26px;margin:0 0 6px}
 .muted{color:var(--muted);font-size:13px}
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}
 .stat{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:19px;box-shadow:0 4px 15px #09284408;color:var(--muted);font-size:14px}
@@ -48,19 +42,19 @@ body{background:var(--light);color:var(--text);font-family:Arial,sans-serif}
 .field.full{grid-column:1/-1}
 .field label{font-size:13px;font-weight:bold;color:#40556b}
 .field input,.field select,.field textarea{
-  width:100%;box-sizing:border-box;border:1px solid #dce5ed;
-  border-radius:10px;padding:12px;background:#fbfdff;
-  color:var(--text);font:inherit;outline:none;min-height:45px
+ width:100%;border:1px solid #dce5ed;border-radius:10px;
+ padding:12px;background:#fbfdff;color:var(--text);
+ font:inherit;outline:none;min-height:45px
 }
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #159bb21c}
 .field textarea{min-height:95px;resize:vertical}
-button{cursor:pointer}
+button{cursor:pointer;font:inherit}
 .formgrid button,.primary-btn{
-  background:var(--navy);color:white;border:0;border-radius:11px;
-  padding:13px 20px;font-weight:bold;font-size:14px
+ background:var(--navy);color:white;border:0;border-radius:11px;
+ padding:13px 20px;font-weight:bold;font-size:14px
 }
 .formgrid button:hover,.primary-btn:hover{background:var(--navy2)}
-.secondary{border:1px solid #ffffff55!important;border-radius:9px;padding:9px 13px;background:transparent;color:white}
+.secondary{border:1px solid #ffffff55;border-radius:9px;padding:9px 13px;background:transparent;color:white}
 .danger{background:#fff0f0;color:#c03939;border:1px solid #ffd6d6;border-radius:8px;padding:7px 12px}
 .tablewrap{width:100%;overflow-x:auto;margin-top:22px}
 table{width:100%;border-collapse:collapse;min-width:680px;background:white}
@@ -81,26 +75,19 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
 .status-off{background:#fff1e8;color:#b65c22}
 .store-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
 .store-avatar{width:54px;height:54px;border-radius:14px;background:#e9f2f8;color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:bold}
-.loading{opacity:.65;pointer-events:none}
 @media(max-width:700px){
  .sectionhead h1{font-size:22px}
  .statgrid{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:14px}
- .stat strong{font-size:23px}
- .panel{padding:16px}
- .formgrid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .navin{gap:8px}
- .brand{font-size:15px}
- .nav .row{gap:8px}
- .nav .row a{font-size:12px}
- .secondary{font-size:12px;padding:8px}
+ .stat{padding:14px}.stat strong{font-size:23px}
+ .panel{padding:16px}.formgrid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}.brand{font-size:15px}
+ .navin{gap:8px}.nav .row{gap:8px}
+ .nav .row a{font-size:12px}.secondary{font-size:12px;padding:8px}
 }
 </style>
 </head>
 
 <body>
-
 <header class="nav">
  <div class="container navin">
   <a class="brand" href="index.html"><span class="brandmark">م</span> سوق المطرية</a>
@@ -112,7 +99,6 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
 </header>
 
 <main class="container section">
-
  <div class="sectionhead">
   <div>
    <h1>لوحة التاجر</h1>
@@ -125,7 +111,6 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
  <div id="roleWarning" class="empty" hidden>هذه اللوحة مخصصة لحساب التاجر.</div>
 
  <div id="dashboard" hidden>
-
   <div class="statgrid">
    <div class="stat">المنتجات<strong id="productCount">0</strong></div>
    <div class="stat">الطلبات<strong id="orderCount">0</strong></div>
@@ -148,32 +133,13 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
      <span class="muted">حدّث معلومات متجرك وبيانات التواصل</span>
     </div>
    </div>
-
    <form id="storeForm" class="formgrid">
-    <div class="field">
-     <label>اسم المتجر</label>
-     <input id="store_name" required maxlength="100">
-    </div>
-    <div class="field">
-     <label>المدينة / المنطقة</label>
-     <input id="city">
-    </div>
-    <div class="field full">
-     <label>وصف المتجر</label>
-     <textarea id="description"></textarea>
-    </div>
-    <div class="field">
-     <label>العنوان</label>
-     <input id="address">
-    </div>
-    <div class="field">
-     <label>رقم التواصل</label>
-     <input id="phone" type="tel">
-    </div>
-    <div class="field">
-     <label>رابط الشعار</label>
-     <input id="logo_url" type="url">
-    </div>
+    <div class="field"><label>اسم المتجر</label><input id="store_name" required maxlength="100"></div>
+    <div class="field"><label>المدينة / المنطقة</label><input id="city"></div>
+    <div class="field full"><label>وصف المتجر</label><textarea id="description"></textarea></div>
+    <div class="field"><label>العنوان</label><input id="address"></div>
+    <div class="field"><label>رقم التواصل</label><input id="phone" type="tel"></div>
+    <div class="field"><label>رابط الشعار</label><input id="logo_url" type="url"></div>
     <div class="field">
      <label>حالة المتجر</label>
      <select id="status">
@@ -181,22 +147,14 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
       <option value="paused">موقوف مؤقتًا</option>
      </select>
     </div>
-    <div class="field full">
-     <button type="submit">حفظ بيانات المتجر</button>
-    </div>
+    <div class="field full"><button type="submit">حفظ بيانات المتجر</button></div>
    </form>
   </section>
 
   <section id="tab-products" class="panel" hidden>
    <h2>إضافة منتج جديد</h2>
-
    <form id="productForm" class="formgrid">
-
-    <div class="field">
-     <label>اسم المنتج</label>
-     <input id="pname" required maxlength="150" placeholder="مثال: تيشيرت رجالي">
-    </div>
-
+    <div class="field"><label>اسم المنتج</label><input id="pname" required maxlength="150" placeholder="مثال: تيشيرت رجالي"></div>
     <div class="field">
      <label>القسم الرئيسي</label>
      <select id="pcategory" required>
@@ -210,24 +168,14 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
       <option value="هدايا وديكورات">هدايا وديكورات</option>
      </select>
     </div>
-
     <div class="field">
      <label>القسم الفرعي</label>
      <select id="psubcategory" required disabled>
       <option value="">اختر القسم الرئيسي أولاً</option>
      </select>
     </div>
-
-    <div class="field">
-     <label>السعر بالجنيه</label>
-     <input id="price" type="number" min="0" step=".01" required>
-    </div>
-
-    <div class="field">
-     <label>الكمية المتاحة</label>
-     <input id="stock" type="number" min="0" value="1" required>
-    </div>
-
+    <div class="field"><label>السعر بالجنيه</label><input id="price" type="number" min="0" step=".01" required></div>
+    <div class="field"><label>الكمية المتاحة</label><input id="stock" type="number" min="0" value="1" required></div>
     <div class="field full">
      <label>صور المنتج</label>
      <div class="upload-box">
@@ -236,35 +184,20 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
        <div>اختيار صور من الموبايل</div>
       </label>
       <input id="productImages" type="file" accept="image/*" multiple>
-      <div class="upload-help">يمكنك اختيار حتى 5 صور، بحد أقصى 5 ميجابايت للصورة الواحدة.</div>
+      <div class="upload-help">حتى 5 صور، بحد أقصى 5 ميجابايت للصورة الواحدة.</div>
       <div id="imagePreview" class="preview-grid"></div>
      </div>
     </div>
-
-    <div class="field full">
-     <label>وصف المنتج</label>
-     <textarea id="pdesc" placeholder="اكتب تفاصيل المنتج..."></textarea>
-    </div>
-
-    <div class="field full">
-     <button id="addProductBtn" type="submit">إضافة المنتج</button>
-    </div>
+    <div class="field full"><label>وصف المنتج</label><textarea id="pdesc" placeholder="اكتب تفاصيل المنتج..."></textarea></div>
+    <div class="field full"><button id="addProductBtn" type="submit">إضافة المنتج</button></div>
    </form>
 
    <div class="tablewrap">
     <table>
-     <thead>
-      <tr>
-       <th>الصورة</th>
-       <th>المنتج</th>
-       <th>القسم</th>
-       <th>القسم الفرعي</th>
-       <th>السعر</th>
-       <th>المخزون</th>
-       <th>الحالة</th>
-       <th>إجراء</th>
-      </tr>
-     </thead>
+     <thead><tr>
+      <th>الصورة</th><th>المنتج</th><th>القسم</th><th>القسم الفرعي</th>
+      <th>السعر</th><th>المخزون</th><th>الحالة</th><th>إجراء</th>
+     </tr></thead>
      <tbody id="productsRows"></tbody>
     </table>
    </div>
@@ -274,9 +207,7 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
    <h2>طلبات المتجر</h2>
    <div class="tablewrap">
     <table>
-     <thead>
-      <tr><th>رقم الطلب</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr>
-     </thead>
+     <thead><tr><th>رقم الطلب</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>
      <tbody id="ordersRows"></tbody>
     </table>
    </div>
@@ -293,21 +224,12 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
       <option value="premium">ذهبية</option>
      </select>
     </div>
-    <div class="field">
-     <label>مدة الإعلان بالأيام</label>
-     <input id="days" type="number" min="1" max="30" value="7">
-    </div>
-    <div class="field full">
-     <label>ملاحظات</label>
-     <textarea id="adnotes"></textarea>
-    </div>
-    <div class="field full">
-     <button type="submit">إرسال طلب الإعلان</button>
-    </div>
+    <div class="field"><label>مدة الإعلان بالأيام</label><input id="days" type="number" min="1" max="30" value="7"></div>
+    <div class="field full"><label>ملاحظات</label><textarea id="adnotes"></textarea></div>
+    <div class="field full"><button type="submit">إرسال طلب الإعلان</button></div>
    </form>
    <div id="adsRows"></div>
   </section>
-
  </div>
 </main>
 
@@ -315,6 +237,7 @@ th{background:#f5f8fb;color:var(--navy);font-weight:bold}
 "use strict";
 
 let currentUser=null;
+let currentProfile=null;
 let store=null;
 let selectedImages=[];
 
@@ -331,14 +254,27 @@ const CATEGORY_SUBS={
 };
 
 function message(text,type="info"){
- M.msg(text,type);
+ if(window.M?.msg) M.msg(text,type);
+ else{
+  $("notice").hidden=false;
+  $("notice").textContent=text;
+ }
+}
+
+function statusLabel(status){
+ const names={
+  active:"نشط",pending:"قيد المراجعة",paused:"متوقف",
+  accepted:"تم القبول",processing:"قيد التجهيز",
+  shipped:"تم الشحن",completed:"مكتمل",cancelled:"ملغي"
+ };
+ return names[status]||status||"—";
 }
 
 function fillSubcategories(){
  const values=CATEGORY_SUBS[$("pcategory").value]||[];
  const sub=$("psubcategory");
  sub.innerHTML='<option value="">اختر القسم الفرعي</option>'+
- values.map(v=>`<option value="${M.esc(v)}">${M.esc(v)}</option>`).join("");
+  values.map(v=>`<option value="${M.esc(v)}">${M.esc(v)}</option>`).join("");
  sub.disabled=!values.length;
 }
 $("pcategory").addEventListener("change",fillSubcategories);
@@ -355,49 +291,33 @@ document.querySelectorAll("[data-tab]").forEach(b=>{
  b.addEventListener("click",()=>showTab(b.dataset.tab));
 });
 
-function statusLabel(status){
- const names={
-  active:"نشط",
-  pending:"قيد المراجعة",
-  paused:"متوقف",
-  accepted:"تم القبول",
-  processing:"قيد التجهيز",
-  shipped:"تم الشحن",
-  completed:"مكتمل",
-  cancelled:"ملغي"
- };
- return names[status]||status||"—";
-}
-
 async function init(){
  try{
-  if(!window.db) throw Error("تأكد من إعداد Supabase في assets/config.js");
+  if(!window.db) throw Error(window.MATARIA_SUPABASE_ERROR||"تعذر الاتصال بقاعدة البيانات. راجع إعدادات Supabase.");
 
   currentUser=await M.user();
-  const profile=await M.profile();
+  currentProfile=await M.profile();
 
-  $("who").textContent=profile.full_name||currentUser.email;
+  $("who").textContent=currentProfile.full_name||currentUser.email||"حساب التاجر";
 
-  if(profile.role!=="seller"&&profile.role!=="admin"){
+  if(currentProfile.role!=="seller"&&currentProfile.role!=="admin"){
    $("roleWarning").hidden=false;
+   $("who").textContent="هذا الحساب ليس حساب تاجر";
    return;
   }
 
   $("dashboard").hidden=false;
 
   const {data,error}=await db.from("stores")
-   .select("*")
-   .eq("owner_id",currentUser.id)
-   .maybeSingle();
+   .select("*").eq("owner_id",currentUser.id).maybeSingle();
 
   if(error) throw error;
   store=data;
 
   if(store){
-   ["store_name","city","description","address","phone","logo_url","status"]
-    .forEach(k=>{
-     $(k).value=store[k]??(k==="status"?"active":"");
-    });
+   ["store_name","city","description","address","phone","logo_url","status"].forEach(k=>{
+    $(k).value=store[k]??(k==="status"?"active":"");
+   });
    $("storeStatus").textContent=statusLabel(store.status);
   }else{
    $("storeStatus").textContent="غير منشور";
@@ -405,9 +325,10 @@ async function init(){
   }
 
   await Promise.all([loadProducts(),loadOrders(),loadAds()]);
-
  }catch(e){
-  message(e.message,"error");
+  console.error("Dashboard init error:",e);
+  message(e.message||"حدث خطأ أثناء تحميل لوحة التاجر.","error");
+  $("who").textContent="تعذر تحميل اللوحة";
  }
 }
 
@@ -417,23 +338,20 @@ $("storeForm").addEventListener("submit",async e=>{
  btn.disabled=true;
  try{
   const payload={owner_id:currentUser.id};
-  ["store_name","city","description","address","phone","logo_url","status"]
-   .forEach(k=>payload[k]=$(k).value.trim());
+  ["store_name","city","description","address","phone","logo_url","status"].forEach(k=>{
+   payload[k]=$(k).value.trim();
+  });
 
   const res=store
    ?await db.from("stores").update(payload).eq("id",store.id).select().single()
    :await db.from("stores").insert(payload).select().single();
 
   if(res.error) throw res.error;
-
   store=res.data;
+
   $("storeStatus").textContent=statusLabel(store.status);
   message("تم حفظ بيانات المتجر بنجاح.","success");
-
-  await loadProducts();
-  await loadOrders();
-  await loadAds();
-
+  await Promise.all([loadProducts(),loadOrders(),loadAds()]);
  }catch(e){
   message(e.message,"error");
  }finally{
@@ -444,7 +362,6 @@ $("storeForm").addEventListener("submit",async e=>{
 function renderPreview(){
  const box=$("imagePreview");
  box.innerHTML="";
-
  selectedImages.forEach((file,index)=>{
   const url=URL.createObjectURL(file);
   const item=document.createElement("div");
@@ -458,6 +375,7 @@ function renderPreview(){
   remove.type="button";
   remove.textContent="×";
   remove.addEventListener("click",()=>{
+   URL.revokeObjectURL(url);
    selectedImages.splice(index,1);
    renderPreview();
   });
@@ -488,47 +406,30 @@ $("productImages").addEventListener("change",e=>{
  }else{
   selectedImages.push(...valid);
  }
-
  e.target.value="";
  renderPreview();
 });
 
 async function uploadProductImages(){
  const urls=[];
-
  for(const file of selectedImages){
-  const extension=(file.name.split(".").pop()||"jpg")
-   .toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const extension=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=`${currentUser.id}/${store.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
 
-  const path=
-   `${currentUser.id}/${store.id}/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-
-  const {error}=await db.storage
-   .from("product-images")
-   .upload(path,file,{
-    cacheControl:"3600",
-    upsert:false,
-    contentType:file.type
-   });
-
+  const {error}=await db.storage.from("product-images").upload(path,file,{
+   cacheControl:"3600",upsert:false,contentType:file.type
+  });
   if(error) throw error;
 
-  const {data}=db.storage
-   .from("product-images")
-   .getPublicUrl(path);
-
+  const {data}=db.storage.from("product-images").getPublicUrl(path);
   if(!data?.publicUrl) throw Error("تعذر الحصول على رابط الصورة.");
-
   urls.push(data.publicUrl);
  }
-
  return urls;
 }
 
 function productImage(images){
- const url=Array.isArray(images)?images[0]:null;
- if(!url) return "assets/placeholder.svg";
- return url;
+ return Array.isArray(images)&&images.length?images[0]:"assets/placeholder.svg";
 }
 
 async function loadProducts(){
@@ -538,15 +439,11 @@ async function loadProducts(){
   return;
  }
 
- const {data,error}=await db.from("products")
-  .select("*")
-  .eq("store_id",store.id)
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await db.from("products").select("*")
+  .eq("store_id",store.id).order("created_at",{ascending:false});
  if(error) throw error;
 
  $("productCount").textContent=data.length;
-
  $("productsRows").innerHTML=data.map(p=>`
   <tr>
    <td><img class="product-thumb" src="${M.esc(productImage(p.images))}" alt="" onerror="this.src='assets/placeholder.svg'"></td>
@@ -563,19 +460,14 @@ async function loadProducts(){
 
 $("productForm").addEventListener("submit",async e=>{
  e.preventDefault();
-
  const btn=$("addProductBtn");
  btn.disabled=true;
  btn.textContent="جارٍ إضافة المنتج...";
 
  try{
   if(!store) throw Error("احفظ بيانات المتجر أولاً.");
-  if(!$("pcategory").value||!$("psubcategory").value){
-   throw Error("اختر القسم الرئيسي والقسم الفرعي.");
-  }
-  if(!selectedImages.length){
-   throw Error("اختر صورة واحدة على الأقل للمنتج.");
-  }
+  if(!$("pcategory").value||!$("psubcategory").value) throw Error("اختر القسم الرئيسي والقسم الفرعي.");
+  if(!selectedImages.length) throw Error("اختر صورة واحدة على الأقل للمنتج.");
 
   const imageUrls=await uploadProductImages();
 
@@ -603,8 +495,8 @@ $("productForm").addEventListener("submit",async e=>{
 
   await loadProducts();
   message("تم رفع الصور وإضافة المنتج بنجاح.","success");
-
  }catch(e){
+  console.error("Add product error:",e);
   message(e.message,"error");
  }finally{
   btn.disabled=false;
@@ -614,13 +506,9 @@ $("productForm").addEventListener("submit",async e=>{
 
 window.deleteProduct=async id=>{
  if(!confirm("هل أنت متأكد من حذف المنتج؟")) return;
-
  try{
-  const {error}=await db.from("products")
-   .delete().eq("id",id).eq("store_id",store.id);
-
+  const {error}=await db.from("products").delete().eq("id",id).eq("store_id",store.id);
   if(error) throw error;
-
   await loadProducts();
   message("تم حذف المنتج.","success");
  }catch(e){
@@ -630,6 +518,7 @@ window.deleteProduct=async id=>{
 
 async function loadOrders(){
  if(!store){
+  $("orderCount").textContent="0";
   $("ordersRows").innerHTML='<tr><td colspan="4">لا توجد طلبات.</td></tr>';
   return;
  }
@@ -638,16 +527,12 @@ async function loadOrders(){
   .select("id,total,status,created_at")
   .eq("store_id",store.id)
   .order("created_at",{ascending:false});
-
  if(error) throw error;
 
  $("orderCount").textContent=data.length;
-
  $("ordersRows").innerHTML=data.map(o=>`
   <tr>
-   <td>${M.esc(o.id.slice(0,8))}</td>
+   <td>${M.esc(String(o.id).slice(0,8))}</td>
    <td>${M.money(o.total)}</td>
    <td>${M.esc(statusLabel(o.status))}</td>
-   <td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td>
-  </tr>
- `).join("")||'<tr><td cols
+   <td>${o.created_at?new Date(o.created_at).toLocaleDateStr
