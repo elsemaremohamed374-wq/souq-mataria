@@ -4,215 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#092844">
-
 <title>سوق المطرية | كل احتياجاتك في مكان واحد</title>
 <meta name="description" content="اكتشف متاجر ومنتجات سوق المطرية وتسوق احتياجاتك من متاجر منطقتك.">
-
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/market-blue.css">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/config.js"></script>
 </head>
-
 <body class="home-page">
-
-<div class="market-topline">
-  <div class="market-wrap topline-inner">
-    <span>المطرية - تسوق من متاجر منطقتك</span>
-    <div>
-      <a href="auth.html">إنشاء حساب</a>
-      <i></i>
-      <a href="auth.html">تسجيل دخول</a>
-    </div>
-  </div>
-</div>
+<div class="market-topline"><div class="market-wrap topline-inner">
+<span>المطرية - تسوق من متاجر منطقتك</span>
+<div><a href="auth.html">إنشاء حساب</a><i></i><a href="auth.html">تسجيل دخول</a></div>
+</div></div>
 
 <header class="market-header">
-  <div class="market-wrap header-main">
-    <a class="market-logo" href="index.html">
-      <span class="logo-cart" aria-hidden="true">م</span>
-      <span>
-        <b>سوق المطرية</b>
-        <small>كل احتياجاتك في مكان واحد</small>
-      </span>
-    </a>
-
-    <label class="market-search">
-      <span aria-hidden="true">⌕</span>
-      <input id="home-search" type="search" placeholder="ابحث عن منتج أو متجر..." autocomplete="off">
-    </label>
-
-    <a class="seller-link" href="dashboard.html">ابدأ البيع</a>
-  </div>
-
-  <nav class="market-wrap market-nav" aria-label="القائمة الرئيسية">
-    <a href="index.html">الرئيسية</a>
-    <a href="#stores">المتاجر</a>
-    <a href="#categories">الأقسام</a>
-    <a href="#products">المنتجات</a>
-    <a href="#ads">الإعلانات</a>
-    <a href="auth.html">حسابي</a>
-  </nav>
+<div class="market-wrap header-main">
+<a class="market-logo" href="index.html"><span class="logo-cart" aria-hidden="true">م</span><span><b>سوق المطرية</b><small>كل احتياجاتك في مكان واحد</small></span></a>
+<label class="market-search"><span aria-hidden="true">⌕</span><input id="home-search" type="search" placeholder="ابحث عن منتج أو متجر..." autocomplete="off"></label>
+<a class="seller-link" href="dashboard.html">ابدأ البيع</a>
+</div>
+<nav class="market-wrap market-nav" aria-label="القائمة الرئيسية">
+<a href="index.html">الرئيسية</a><a href="#stores">المتاجر</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#ads">الإعلانات</a><a href="auth.html">حسابي</a>
+</nav>
 </header>
 
 <main>
+<section class="market-wrap hero-shell"><div class="market-hero">
+<img class="hero-background" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=90" alt="متاجر وتسوق" fetchpriority="high">
+<div class="hero-shade"></div>
+<div class="hero-copy"><span class="hero-kicker">أهلاً بيك في سوق منطقتك</span><h1>سوق المطرية</h1><h2>كل احتياجاتك من مكان واحد</h2><p>اكتشف متاجر ومنتجات منطقتك وتسوق بسهولة.</p><a class="gold-cta" href="#categories">اكتشف الأقسام <b>←</b></a></div>
+<div class="hero-dots" aria-hidden="true"><span class="active"></span></div>
+</div></section>
 
-  <!-- البانر الرئيسي -->
-  <section class="market-wrap hero-shell">
-    <div class="market-hero">
-      <img
-        class="hero-background"
-        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=90"
-        alt="متاجر وتسوق"
-        fetchpriority="high"
-      >
-      <div class="hero-shade"></div>
+<section class="market-wrap promo-wrap"><div class="promo-banner">
+<div class="promo-tag">عروض<br><strong>مميزة</strong></div>
+<div class="promo-copy"><b>اكتشف الجديد في سوق المطرية</b><span>منتجات ومتاجر متنوعة بالقرب منك</span></div>
+<a href="#products">تصفح المنتجات <b>←</b></a><span class="promo-gift" aria-hidden="true">✦</span>
+</div></section>
 
-      <div class="hero-copy">
-        <span class="hero-kicker">أهلاً بيك في سوق منطقتك</span>
-        <h1>سوق المطرية</h1>
-        <h2>كل احتياجاتك من مكان واحد</h2>
-        <p>اكتشف متاجر ومنتجات منطقتك وتسوق بسهولة.</p>
-        <a class="gold-cta" href="#categories">اكتشف الأقسام <b>←</b></a>
-      </div>
+<section class="market-wrap home-section" id="categories">
+<div class="market-section-title"><div><h2>تصفح أقسام السوق</h2><p>اختار القسم وشوف المنتجات المتاحة</p></div><span class="categories-title-icon" aria-hidden="true">▦</span></div>
+<div class="category-strip">
+<a href="category.html?category=ملابس%20وموضة" data-category="ملابس وموضة"><b><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="ملابس وموضة" loading="lazy"></b><span>ملابس وموضة</span></a>
+<a href="category.html?category=إلكترونيات" data-category="إلكترونيات"><b><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=85" alt="إلكترونيات" loading="lazy"></b><span>إلكترونيات</span></a>
+<a href="category.html?category=مستلزمات%20المنزل" data-category="مستلزمات المنزل"><b><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=85" alt="مستلزمات المنزل" loading="lazy"></b><span>مستلزمات المنزل</span></a>
+<a href="category.html?category=جمال%20وعناية" data-category="جمال وعناية"><b><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=85" alt="جمال وعناية" loading="lazy"></b><span>جمال وعناية</span></a>
+<a href="category.html?category=أدوات%20رياضية" data-category="أدوات رياضية"><b><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=85" alt="أدوات رياضية" loading="lazy"></b><span>أدوات رياضية</span></a>
+<a href="category.html?category=أطعمة%20ومشروبات" data-category="أطعمة ومشروبات"><b><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=85" alt="أطعمة ومشروبات" loading="lazy"></b><span>أطعمة ومشروبات</span></a>
+<a href="category.html?category=هدايا%20وديكورات" data-category="هدايا وديكورات"><b><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=85" alt="هدايا وديكورات" loading="lazy"></b><span>هدايا وديكورات</span></a>
+<a href="category.html" class="all-categories"><b class="all-categories-icon" aria-hidden="true">▦</b><span>جميع الأقسام</span></a>
+</div></section>
 
-      <div class="hero-dots" aria-hidden="true">
-        <span class="active"></span>
-      </div>
-    </div>
-  </section>
+<section class="market-wrap featured-layout" id="ads">
+<aside class="ad-feature"><div class="ad-head">مساحة إعلانية</div><div class="ad-art"><span>خلّي متجرك ظاهر</span><b>وصل منتجاتك<br>لعملاء أكتر</b><small>أعلن في سوق المطرية</small><a href="auth.html">ابدأ الآن ←</a></div></aside>
+<div class="stores-feature" id="stores">
+<div class="market-section-title"><div><h2>متاجر مميزة</h2><p>تعرّف على المتاجر الموجودة في السوق</p></div><span aria-hidden="true">▤</span></div>
+<div id="stores-list" class="market-cards"><div class="market-empty">جاري تحميل المتاجر...</div></div>
+</div></section>
 
-  <!-- شريط العروض -->
-  <section class="market-wrap promo-wrap">
-    <div class="promo-banner">
-      <div class="promo-tag">عروض<br><strong>مميزة</strong></div>
-      <div class="promo-copy">
-        <b>اكتشف الجديد في سوق المطرية</b>
-        <span>منتجات ومتاجر متنوعة بالقرب منك</span>
-      </div>
-      <a href="#products">تصفح المنتجات <b>←</b></a>
-      <span class="promo-gift" aria-hidden="true">✦</span>
-    </div>
-  </section>
-
-  <!-- أقسام السوق -->
-  <section class="market-wrap home-section" id="categories">
-    <div class="market-section-title">
-      <div>
-        <h2>تصفح أقسام السوق</h2>
-        <p>اختار القسم وشوف المنتجات المتاحة</p>
-      </div>
-      <span class="categories-title-icon" aria-hidden="true">▦</span>
-    </div>
-
-    <div class="category-strip">
-
-      <a href="category.html?category=ملابس" data-category="ملابس">
-        <b><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="ملابس وموضة" loading="lazy"></b>
-        <span>ملابس وموضة</span>
-      </a>
-
-      <a href="category.html?category=إلكترونيات" data-category="إلكترونيات">
-        <b><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=85" alt="إلكترونيات" loading="lazy"></b>
-        <span>إلكترونيات</span>
-      </a>
-
-      <a href="category.html?category=مستلزمات%20المنزل" data-category="مستلزمات المنزل">
-        <b><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=85" alt="مستلزمات المنزل" loading="lazy"></b>
-        <span>مستلزمات المنزل</span>
-      </a>
-
-      <a href="category.html?category=جمال%20وعناية" data-category="جمال وعناية">
-        <b><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=85" alt="جمال وعناية" loading="lazy"></b>
-        <span>جمال وعناية</span>
-      </a>
-
-      <a href="category.html?category=أدوات%20رياضية" data-category="أدوات رياضية">
-        <b><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=85" alt="أدوات رياضية" loading="lazy"></b>
-        <span>أدوات رياضية</span>
-      </a>
-
-      <a href="category.html?category=أطعمة%20ومشروبات" data-category="أطعمة ومشروبات">
-        <b><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=85" alt="أطعمة ومشروبات" loading="lazy"></b>
-        <span>أطعمة ومشروبات</span>
-      </a>
-
-      <a href="category.html?category=هدايا%20وديكورات" data-category="هدايا وديكورات">
-        <b><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=85" alt="هدايا وديكورات" loading="lazy"></b>
-        <span>هدايا وديكورات</span>
-      </a>
-
-      <a href="category.html" class="all-categories">
-        <b class="all-categories-icon" aria-hidden="true">▦</b>
-        <span>جميع الأقسام</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- المتاجر والإعلان -->
-  <section class="market-wrap featured-layout" id="ads">
-
-    <aside class="ad-feature">
-      <div class="ad-head">مساحة إعلانية</div>
-      <div class="ad-art">
-        <span>خلّي متجرك ظاهر</span>
-        <b>وصل منتجاتك<br>لعملاء أكتر</b>
-        <small>أعلن في سوق المطرية</small>
-        <a href="auth.html">ابدأ الآن ←</a>
-      </div>
-    </aside>
-
-    <div class="stores-feature" id="stores">
-      <div class="market-section-title">
-        <div>
-          <h2>متاجر مميزة</h2>
-          <p>تعرّف على المتاجر الموجودة في السوق</p>
-        </div>
-        <span aria-hidden="true">▤</span>
-      </div>
-
-      <div id="stores-list" class="market-cards">
-        <div class="market-empty">جاري تحميل المتاجر...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- المنتجات -->
-  <section class="market-wrap home-section" id="products">
-    <div class="market-section-title">
-      <div>
-        <h2>أحدث المنتجات</h2>
-        <p>أحدث ما أضافته متاجر سوق المطرية</p>
-      </div>
-      <span aria-hidden="true">▣</span>
-    </div>
-
-    <div id="products-list" class="market-cards product-cards">
-      <div class="market-empty">جاري تحميل المنتجات...</div>
-    </div>
-  </section>
-
+<section class="market-wrap home-section" id="products">
+<div class="market-section-title"><div><h2>أحدث المنتجات</h2><p>أحدث ما أضافته متاجر سوق المطرية</p></div><span aria-hidden="true">▣</span></div>
+<div id="products-list" class="market-cards product-cards"><div class="market-empty">جاري تحميل المنتجات...</div></div>
+</section>
 </main>
 
 <footer class="market-footer">
-  <div class="footer-silhouette">سوق المطرية</div>
-  <div class="market-wrap footer-inner">
-    <b>© سوق المطرية - جميع الحقوق محفوظة</b>
-    <div>
-      <a href="index.html">الرئيسية</a>
-      <a href="auth.html">تواصل معنا</a>
-      <a href="README.md">عن السوق</a>
-    </div>
-  </div>
+<div class="footer-silhouette">سوق المطرية</div>
+<div class="market-wrap footer-inner"><b>© سوق المطرية - جميع الحقوق محفوظة</b><div><a href="index.html">الرئيسية</a><a href="auth.html">تواصل معنا</a><a href="README.md">عن السوق</a></div></div>
 </footer>
-
 <nav class="home-mobile-nav" aria-label="تنقل الموبايل">
-  <a href="index.html"><b>⌂</b><span>الرئيسية</span></a>
-  <a href="#categories"><b>▦</b><span>الأقسام</span></a>
-  <a href="#stores"><b>▤</b><span>المتاجر</span></a>
-  <a href="auth.html"><b>♙</b><span>حسابي</span></a>
+<a href="index.html"><b>⌂</b><span>الرئيسية</span></a><a href="#categories"><b>▦</b><span>الأقسام</span></a><a href="#stores"><b>▤</b><span>المتاجر</span></a><a href="auth.html"><b>♙</b><span>حسابي</span></a>
 </nav>
 
 <script>
@@ -223,22 +84,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function safe(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[char]));
   }
-
   function money(value) {
-    return Number(value || 0).toLocaleString("ar-EG", {
-      maximumFractionDigits: 2
-    }) + " ج.م";
+    return Number(value || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 }) + " ج.م";
   }
-
   function showError(element, message) {
     element.innerHTML = '<div class="market-empty">' + safe(message) + '</div>';
+  }
+  function productImage(product) {
+    const images = Array.isArray(product.images) ? product.images : [];
+    const firstImage = images.find(image => typeof image === "string" && image.trim());
+    return firstImage
+      ? `<img src="${safe(firstImage)}" alt="${safe(product.name)}" loading="lazy">`
+      : '<span class="card-placeholder">منتج</span>';
   }
 
   if (!window.db) {
@@ -256,8 +116,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         .limit(8),
 
       window.db.from("products")
-        .select("id,store_id,name,description,price,image_url,stock")
-        .eq("status", "active")
+        .select("id,store_id,name,description,price,images,stock,category,subcategory")
+        .eq("status", "published")
         .gt("stock", 0)
         .order("created_at", { ascending: false })
         .limit(12)
@@ -290,9 +150,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       products.innerHTML = rows.length ? rows.map(product => `
         <a class="market-card" href="store.html?id=${encodeURIComponent(product.store_id)}">
           <div class="market-card-image product-photo">
-            ${product.image_url
-              ? `<img src="${safe(product.image_url)}" alt="${safe(product.name)}" loading="lazy">`
-              : '<span class="card-placeholder">منتج</span>'}
+            ${productImage(product)}
           </div>
           <div class="market-card-info">
             <b>${safe(product.name)}</b>
@@ -302,7 +160,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         </a>
       `).join("") : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
     }
-
   } catch (error) {
     showError(stores, "حدث خطأ أثناء تحميل بيانات السوق.");
     showError(products, "تعذر تحميل المنتجات حاليًا.");
@@ -312,7 +169,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (search) {
     search.addEventListener("input", () => {
       const query = search.value.trim().toLocaleLowerCase("ar");
-
       document.querySelectorAll(".market-card").forEach(card => {
         card.hidden = !card.innerText.toLocaleLowerCase("ar").includes(query);
       });
@@ -320,6 +176,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 </script>
-
 </body>
 </html>
