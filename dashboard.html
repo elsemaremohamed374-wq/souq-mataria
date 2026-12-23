@@ -31,7 +31,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .product .actions{margin-top:9px}.product button{padding:8px 10px;font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 7px;border-bottom:1px solid var(--line);text-align:right}
 .table-wrap{overflow:auto}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.wrap{margin:14px auto}}
+.profile-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#edf2f6;border:3px solid #e5edf3}
+.file-note{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.wrap{margin:14px auto}.profile-row{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -40,14 +43,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 7px;
 <div id="notice" class="notice"></div>
 <div class="grid">
 <section class="panel">
-<h2>بيانات المتجر</h2>
+<h2>إعدادات المتجر والبروفايل</h2>
+<div class="profile-row">
+<img id="storePreview" class="avatar" src="placeholder.svg" alt="صورة المتجر">
+<div><strong id="profileStoreName">متجرك على سوق المطرية</strong><div class="muted">الصورة والاسم يظهران للزبائن في صفحة متجرك.</div></div>
+</div>
 <form id="storeForm">
+<div class="field"><label for="storeImage">صورة المتجر / البروفايل</label><input id="storeImage" type="file" accept="image/*"><div class="file-note">اختر صورة من هاتفك، بحد أقصى 5 ميجابايت.</div></div>
 <div class="field"><label for="storeName">اسم المتجر</label><input id="storeName" required maxlength="100"></div>
 <div class="field"><label for="storeCity">المدينة / المنطقة</label><input id="storeCity" placeholder="مثال: المطرية"></div>
 <div class="field"><label for="storePhone">رقم التواصل</label><input id="storePhone" type="tel" placeholder="رقم الهاتف"></div>
 <div class="field"><label for="storeAddress">العنوان</label><input id="storeAddress"></div>
 <div class="field"><label for="storeDescription">وصف المتجر</label><textarea id="storeDescription"></textarea></div>
-<div class="actions"><button id="saveStore" type="submit">حفظ بيانات المتجر</button></div>
+<div class="actions"><button id="saveStore" type="submit">حفظ إعدادات المتجر</button></div>
 </form>
 </section>
 <section class="panel">
@@ -92,13 +100,31 @@ const categories={
 "هدايا وديكورات":["هدايا","ديكورات","تحف"]
 };
 $("pcategory").addEventListener("change",()=>{
- const main=$("pcategory").value;
- const sub=categories[main]||[];
- const select=$("psubcategory");
+ const main=$("pcategory").value,sub=categories[main]||[],select=$("psubcategory");
  select.innerHTML='<option value="">اختر القسم الفرعي</option>'+sub.map(item=>`<option value="${esc(item)}">${esc(item)}</option>`).join("");
  select.disabled=sub.length===0;
  if(!sub.length)select.innerHTML='<option value="">لا توجد أقسام فرعية لهذا القسم</option>';
 });
+function setStorePreview(url){
+ $("storePreview").src=url||"placeholder.svg";
+ $("profileStoreName").textContent=$("storeName").value.trim()||"متجرك على سوق المطرية";
+}
+$("storeName").addEventListener("input",()=>setStorePreview(store?.store_image_url));
+$("storeImage").addEventListener("change",()=>{
+ const file=$("storeImage").files?.[0];if(!file)return;
+ if(!file.type.startsWith("image/")){say("يرجى اختيار ملف صورة فقط.","err");$("storeImage").value="";return;}
+ if(file.size>5*1024*1024){say("حجم الصورة يجب ألا يتجاوز 5 ميجابايت.","err");$("storeImage").value="";return;}
+ $("storePreview").src=URL.createObjectURL(file);
+});
+async function uploadOneImage(file,prefix){
+ if(!file.type.startsWith("image/"))throw new Error("يرجى اختيار ملف صورة فقط.");
+ if(file.size>5*1024*1024)throw new Error("حجم الصورة يجب ألا يتجاوز 5 ميجابايت.");
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const path=user.id+"/"+prefix+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+ const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ return db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+}
 async function init(){
  try{
   if(!db)throw new Error("تعذر الاتصال بقاعدة البيانات. راجع assets/config.js.");
@@ -112,6 +138,7 @@ async function init(){
    $("storePhone").value=store.phone||"";
    $("storeAddress").value=store.address||"";
    $("storeDescription").value=store.description||"";
+   setStorePreview(store.store_image_url);
   }
   await Promise.allSettled([loadProducts(),loadOrders()]);
  }catch(e){fail(e);}
@@ -119,24 +146,20 @@ async function init(){
 $("storeForm").addEventListener("submit",async e=>{
  e.preventDefault();const b=$("saveStore");b.disabled=true;b.textContent="جارٍ الحفظ...";
  try{
-  const payload={owner_id:user.id,store_name:$("storeName").value.trim(),city:$("storeCity").value.trim(),phone:$("storePhone").value.trim(),address:$("storeAddress").value.trim(),description:$("storeDescription").value.trim()};
+  if(!user)throw new Error("يرجى تسجيل الدخول أولاً.");
+  let imageUrl=store?.store_image_url||null;
+  const imageFile=$("storeImage").files?.[0];
+  if(imageFile)imageUrl=await uploadOneImage(imageFile,"store-profile");
+  const payload={owner_id:user.id,store_name:$("storeName").value.trim(),city:$("storeCity").value.trim(),phone:$("storePhone").value.trim(),address:$("storeAddress").value.trim(),description:$("storeDescription").value.trim(),store_image_url:imageUrl};
   let result;
-  if(store)result=await db.from("stores").update(payload).eq("id",store.id).select().single();
+  if(store)result=await db.from("stores").update(payload).eq("id",store.id).eq("owner_id",user.id).select().single();
   else result=await db.from("stores").insert(payload).select().single();
-  if(result.error)throw result.error;store=result.data;say("تم حفظ بيانات المتجر بنجاح.");
- }catch(e2){fail(e2);}finally{b.disabled=false;b.textContent="حفظ بيانات المتجر";}
+  if(result.error)throw result.error;store=result.data;$("storeImage").value="";setStorePreview(store.store_image_url);say("تم حفظ إعدادات المتجر بنجاح.");
+ }catch(e2){fail(e2);}finally{b.disabled=false;b.textContent="حفظ إعدادات المتجر";}
 });
 async function uploadImages(files){
  const urls=[];
- for(const file of files){
-  if(!file.type.startsWith("image/"))throw new Error("يرجى اختيار ملفات صور فقط.");
-  if(file.size>5*1024*1024)throw new Error("حجم كل صورة يجب ألا يتجاوز 5 ميجابايت.");
-  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-  const path=user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
-  const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
-  if(error)throw error;
-  const {data}=db.storage.from("product-images").getPublicUrl(path);urls.push(data.publicUrl);
- }
+ for(const file of files)urls.push(await uploadOneImage(file,"product"));
  return urls;
 }
 $("productForm").addEventListener("submit",async e=>{
@@ -151,7 +174,8 @@ $("productForm").addEventListener("submit",async e=>{
  }catch(e2){fail(e2);}finally{b.disabled=false;b.textContent="إضافة المنتج";}
 });
 async function loadProducts(){
- const {data,error}=await db.from("products").select("id,name,price,stock,images,category,created_at").eq("store_id",store?.id||"").order("created_at",{ascending:false});
+ if(!store?.id){$("products").innerHTML='<p class="muted">احفظ بيانات المتجر أولاً لإضافة المنتجات.</p>';return;}
+ const {data,error}=await db.from("products").select("id,name,price,stock,images,category,created_at").eq("store_id",store.id).order("created_at",{ascending:false});
  if(error)throw error;
  const host=$("products");if(!data?.length){host.innerHTML='<p class="muted">لا توجد منتجات حتى الآن.</p>';return;}
  host.innerHTML=data.map(p=>{
@@ -160,11 +184,12 @@ async function loadProducts(){
  }).join("");
 }
 window.deleteProduct=async id=>{
- if(!confirm("هل أنت متأكد من حذف المنتج؟"))return;
+ if(!store?.id||!confirm("هل أنت متأكد من حذف المنتج؟"))return;
  try{const {error}=await db.from("products").delete().eq("id",id).eq("store_id",store.id);if(error)throw error;say("تم حذف المنتج.");await loadProducts();}catch(e){fail(e);}
 };
 async function loadOrders(){
- const {data,error}=await db.from("orders").select("id,total,status,created_at").eq("store_id",store?.id||"").order("created_at",{ascending:false}).limit(20);
+ if(!store?.id){$("ordersRows").innerHTML='<tr><td colspan="4">احفظ بيانات المتجر أولاً.</td></tr>';return;}
+ const {data,error}=await db.from("orders").select("id,total,status,created_at").eq("store_id",store.id).order("created_at",{ascending:false}).limit(20);
  if(error){$("ordersRows").innerHTML='<tr><td colspan="4">تعذر تحميل الطلبات: '+esc(error.message)+'</td></tr>';return;}
  $("ordersRows").innerHTML=data?.length?data.map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}</td><td>${money(o.total)} ج.م</td><td>${esc(statusLabel(o.status))}</td><td>${o.created_at?new Date(o.created_at).toLocaleDateString("ar-EG"):"—"}</td></tr>`).join(""):'<tr><td colspan="4">لا توجد طلبات حتى الآن.</td></tr>';
 }
