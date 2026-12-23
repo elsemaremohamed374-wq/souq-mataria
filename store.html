@@ -1,4 +1,98 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المتجر | سوق ماتاريا</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body><header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> سوق ماتاريا</a><a href="auth.html">دخول</a></div></header><main class="container section"><div id="store-head" class="panel">جاري تحميل المتجر...</div><section class="section"><h2>منتجات المتجر</h2><div id="items" class="grid"></div></section></main><script>
-document.addEventListener("DOMContentLoaded",async()=>{const id=new URLSearchParams(location.search).get("id"),h=document.querySelector("#store-head"),items=document.querySelector("#items");if(!db||!id){h.textContent="رابط المتجر غير صحيح أو إعداد Supabase غير مكتمل.";return;}const {data:s,error}=await db.from("stores").select("*").eq("id",id).eq("status","active").single();if(error){h.textContent="تعذر تحميل المتجر: "+error.message;return;}h.innerHTML=`<h1>${M.esc(s.store_name)}</h1><p>${M.esc(s.description||"")}</p><span class="pill">${M.esc(s.city||"")}</span>`;const {data:p,error:pe}=await db.from("products").select("*").eq("store_id",id).eq("status","active").gt("stock",0).order("created_at",{ascending:false});items.innerHTML=pe?`<div class="empty">${M.esc(pe.message)}</div>`:p.map(x=>`<article class="card"><div class="productimg"><img src="${M.esc(M.image(x.image_url))}"></div><div class="cardbody"><b>${M.esc(x.name)}</b><p>${M.esc(x.description||"")}</p><div class="price">${M.money(x.price)}</div><button onclick="addCart('${x.id}','${M.esc(x.name).replace(/'/g,"&#39;")}',${Number(x.price)})">أضف للسلة</button></div></article>`).join("")||'<div class="empty">لا توجد منتجات متاحة.</div>';});
-function addCart(id,name,price){let c=JSON.parse(localStorage.getItem("mataria_cart")||"[]");let x=c.find(a=>a.id===id);if(x)x.qty++;else c.push({id,name,price,qty:1});localStorage.setItem("mataria_cart",JSON.stringify(c));alert("تمت إضافة المنتج للسلة على هذا الجهاز. إتمام الطلب يتطلب تسجيل الدخول.");}
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092844">
+<title>متجر التاجر | سوق المطرية</title>
+<meta name="description" content="تصفح منتجات المتجر على سوق المطرية">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<style>
+:root{--navy:#092844;--blue:#159bb2;--line:#e2eaf0}
+*{box-sizing:border-box}body{background:#f3f7fa;color:#183247}
+.wrap{max-width:1120px;margin:auto;padding:18px 14px 50px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0 18px}
+.top a{color:var(--navy);text-decoration:none;font-weight:800}
+.hero{background:linear-gradient(135deg,#092844,#164d70);color:#fff;border-radius:20px;padding:24px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 28px #09284418}
+.avatar{width:82px;height:82px;flex:none;border-radius:20px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:32px;font-weight:900;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}.info{flex:1;min-width:0}.info h1{margin:0 0 8px;font-size:26px}.info p{margin:0;color:#e0edf5;line-height:1.8}
+.meta,.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.chip{background:#ffffff18;border:1px solid #ffffff35;border-radius:30px;padding:6px 11px;font-size:13px}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-main{background:#fff;color:var(--navy)}.btn-alt{background:#ffffff18;color:#fff;border:1px solid #ffffff55}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 14px}.heading h2{margin:0;color:var(--navy);font-size:22px}#count{font-size:13px;color:#718392}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 5px 18px #09284408}
+.photo{height:185px;background:#edf3f7;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.no-photo{color:#8295a3;font-size:13px}
+.body{padding:12px}.body h3{font-size:16px;margin:0 0 7px;line-height:1.5}.desc{font-size:13px;color:#718392;line-height:1.7;min-height:42px;margin:0 0 9px}
+.cat{display:inline-block;background:#e9f7fa;color:#167b91;border-radius:20px;padding:5px 9px;font-size:11px;margin-bottom:8px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:7px}.price{font-weight:900;color:var(--navy);font-size:17px}.cart{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:9px 10px;font-weight:700;cursor:pointer}
+.state{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:#657b8b;line-height:1.8}.foot{text-align:center;color:#8293a0;font-size:12px;margin-top:32px}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.hero{padding:17px;gap:12px;align-items:flex-start}.avatar{width:62px;height:62px;border-radius:15px;font-size:25px}.info h1{font-size:21px}.info p{font-size:13px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px}.body{padding:9px}.body h3{font-size:14px}.price{font-size:14px}.cart{font-size:12px;padding:8px}.heading h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a href="index.html">سوق المطرية</a><a href="auth.html">حسابي / تسجيل الدخول</a></header>
+<main>
+<section id="store-head" class="state">جاري تحميل بيانات المتجر...</section>
+<section>
+<div class="heading"><h2>منتجات المتجر</h2><span id="count"></span></div>
+<div id="items" class="products"><div class="state">جاري تحميل المنتجات...</div></div>
+</section>
+</main>
+<footer class="foot">سوق المطرية — سوقك المحلي في مكان واحد</footer>
+</div>
+<script>
+(() => {
+"use strict";
+const $=s=>document.querySelector(s), head=$("#store-head"), items=$("#items"), count=$("#count");
+const storeId=new URLSearchParams(location.search).get("id");
+const esc=v=>window.M&&typeof M.esc==="function"?M.esc(v??""):String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>window.M&&typeof M.money==="function"?M.money(v):`${Number(v||0).toLocaleString("ar-EG")} جنيه`;
+function imageOf(p){
+ let a=p.images;
+ if(Array.isArray(a))return a.find(Boolean)||"";
+ if(typeof a==="string"&&a.trim()){try{let x=JSON.parse(a);return Array.isArray(x)?(x.find(Boolean)||""):a}catch(_){return a}}
+ return "";
+}
+function card(p){
+ const img=imageOf(p), category=[p.category,p.subcategory].filter(Boolean).join(" / ");
+ return `<article class="product"><div class="photo">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:`<span class="no-photo">لا توجد صورة</span>`}</div><div class="body">${category?`<span class="cat">${esc(category)}</span>`:""}<h3>${esc(p.name||"منتج")}</h3><p class="desc">${esc(p.description||"تواصل مع التاجر لمعرفة المزيد عن المنتج.")}</p><div class="bottom"><span class="price">${money(p.price)}</span><button class="cart" data-id="${esc(p.id)}" data-name="${esc(p.name||"منتج")}" data-price="${Number(p.price)||0}">أضف للسلة</button></div></div></article>`;
+}
+async function load(){
+ if(!storeId){head.textContent="رابط المتجر غير صحيح.";items.innerHTML="";return}
+ if(!window.db){head.textContent="الاتصال بقاعدة البيانات غير جاهز. راجع إعدادات Supabase.";items.innerHTML="";return}
+ try{
+  const {data:s,error:se}=await db.from("stores").select("*").eq("id",storeId).eq("status","active").single();
+  if(se)throw se;
+  if(!s)throw new Error("المتجر غير موجود أو غير متاح.");
+  const name=s.store_name||"متجر على سوق المطرية", phone=String(s.phone||"").replace(/[^\d]/g,"");
+  const logo=s.logo_url||s.image_url||s.avatar_url||"";
+  head.className="hero";
+  head.innerHTML=`<div class="avatar">${logo?`<img src="${esc(logo)}" alt="${esc(name)}" onerror="this.remove()">`:`<span>${esc(name.charAt(0)||"م")}</span>`}</div><div class="info"><h1>${esc(name)}</h1><p>${esc(s.description||"أهلًا بك في متجرنا على سوق المطرية.")}</p><div class="meta">${s.city?`<span class="chip">📍 ${esc(s.city)}</span>`:""}<span class="chip">متجر على سوق المطرية</span></div><div class="actions"><button class="btn btn-main" id="share" type="button">مشاركة المتجر</button>${phone?`<a class="btn btn-alt" href="https://wa.me/${esc(phone)}" target="_blank" rel="noopener">تواصل مع التاجر</a>`:""}</div></div>`;
+  $("#share").addEventListener("click",async()=>{
+   try{if(navigator.share)await navigator.share({title:name,text:`شاهد متجر ${name} على سوق المطرية`,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);alert("تم نسخ رابط المتجر.")}else prompt("انسخ رابط المتجر:",location.href)}catch(e){if(e.name!=="AbortError")alert("تعذرت المشاركة. يمكنك نسخ الرابط من شريط العنوان.")}
+  });
+  const {data:p,error:pe}=await db.from("products").select("id,store_id,name,description,price,stock,category,subcategory,images,created_at").eq("store_id",storeId).eq("status","published").gt("stock",0).order("created_at",{ascending:false});
+  if(pe)throw pe;
+  const list=p||[];count.textContent=`${list.length} منتج`;
+  items.innerHTML=list.length?list.map(card).join(""):`<div class="state" style="grid-column:1/-1">لا توجد منتجات منشورة ومتاحة في هذا المتجر حاليًا.</div>`;
+ }catch(e){head.className="state";head.textContent="تعذر تحميل المتجر: "+(e.message||"حدث خطأ غير معروف.");items.innerHTML="";count.textContent=""}
+}
+items.addEventListener("click",e=>{
+ const b=e.target.closest(".cart");if(!b)return;
+ try{
+  const c=JSON.parse(localStorage.getItem("mataria_cart")||"[]"),id=b.dataset.id,x=c.find(a=>String(a.id)===String(id));
+  if(x)x.qty=Number(x.qty||0)+1;else c.push({id,name:b.dataset.name,price:Number(b.dataset.price)||0,qty:1});
+  localStorage.setItem("mataria_cart",JSON.stringify(c));alert("تمت إضافة المنتج للسلة على هذا الجهاز.");
+ }catch(_){alert("تعذرت إضافة المنتج للسلة.")}
+});
+document.addEventListener("DOMContentLoaded",load);
+})();
+</script>
+</body>
+</html>
