@@ -1,7 +1,180 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة سوق ماتاريا</title><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/app.js"></script></head><body><header class="nav"><div class="container navin"><a class="brand" href="index.html"><span class="brandmark">م</span> إدارة سوق ماتاريا</a><button data-signout class="secondary">خروج</button></div></header><main class="container section"><h1>لوحة الإدارة</h1><div id="notice" class="notice" hidden></div><div id="adminContent" class="panel">جارٍ التحقق من الصلاحيات...</div></main><script>
-(async()=>{const box=document.querySelector("#adminContent");try{if(!db)throw Error("إعداد Supabase غير مكتمل.");const p=await M.profile();if(p.role!=="admin")throw Error("ليس لديك صلاحية مدير.");const [users,stores,products,ads,orders]=await Promise.all([db.from("profiles").select("id,email,full_name,role,created_at").order("created_at",{ascending:false}).limit(100),db.from("stores").select("id,store_name,status,city").order("created_at",{ascending:false}).limit(100),db.from("products").select("id,name,status,price").order("created_at",{ascending:false}).limit(100),db.from("ad_campaigns").select("id,plan,status,days,store_id").order("created_at",{ascending:false}).limit(100),db.from("orders").select("id,status,total,created_at").order("created_at",{ascending:false}).limit(100)]);for(const r of [users,stores,products,ads,orders])if(r.error)throw r.error;
-box.innerHTML=`<div class="statgrid"><div class="stat">الحسابات<strong>${users.data.length}</strong></div><div class="stat">المتاجر<strong>${stores.data.length}</strong></div><div class="stat">المنتجات<strong>${products.data.length}</strong></div><div class="stat">الطلبات<strong>${orders.data.length}</strong></div></div><h2>المتاجر</h2><div class="tablewrap"><table><tr><th>المتجر</th><th>المدينة</th><th>الحالة</th><th>إجراء</th></tr>${stores.data.map(s=>`<tr><td>${M.esc(s.store_name)}</td><td>${M.esc(s.city||"")}</td><td>${M.esc(s.status)}</td><td><button onclick="setStore('${s.id}','${s.status==="active"?"paused":"active"}')">${s.status==="active"?"إيقاف":"تفعيل"}</button></td></tr>`).join("")}</table></div><h2>طلبات الإعلانات</h2><div class="tablewrap"><table><tr><th>الباقة</th><th>المدة</th><th>الحالة</th><th>إجراء</th></tr>${ads.data.map(a=>`<tr><td>${M.esc(a.plan)}</td><td>${a.days}</td><td>${M.esc(a.status)}</td><td><button onclick="setAd('${a.id}','approved')">موافقة</button> <button class="danger" onclick="setAd('${a.id}','rejected')">رفض</button></td></tr>`).join("")}</table></div><h2>المنتجات</h2><p>عدد المنتجات المسجلة: ${products.data.length}</p><h2>الطلبات</h2><p>عدد الطلبات: ${orders.data.length}</p><h2>الحسابات</h2><p>عدد الحسابات: ${users.data.length}</p>`;
-window.setStore=async(id,status)=>{const {error}=await db.from("stores").update({status}).eq("id",id);if(error)M.msg(error.message,"error");else location.reload();};
-window.setAd=async(id,status)=>{const {error}=await db.from("ad_campaigns").update({status}).eq("id",id);if(error)M.msg(error.message,"error");else location.reload();};
-}catch(e){box.textContent=e.message;}})();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092844">
+<title>لوحة إدارة سوق المطرية</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+<style>
+:root{--admin-navy:#092844;--admin-blue:#159bb2;--admin-bg:#f3f7fa;--admin-line:#e3ebf1;--admin-muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--admin-bg);color:#172b3d;font-family:Arial,Tahoma,sans-serif}
+.admin-nav{background:var(--admin-navy);color:#fff;padding:14px 16px}
+.admin-navin{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-brand{color:#fff;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px}
+.admin-mark{width:38px;height:38px;border-radius:12px;background:#159bb2;display:grid;place-items:center;font-size:20px}
+.admin-nav-actions{display:flex;gap:8px;align-items:center}
+.admin-nav button,.admin-nav a.action{border:1px solid #ffffff40;background:#ffffff12;color:#fff;border-radius:10px;padding:10px 13px;text-decoration:none;font:inherit;cursor:pointer}
+.admin-wrap{max-width:1200px;margin:24px auto;padding:0 14px}
+.admin-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.admin-heading h1{margin:0 0 5px;font-size:25px;color:var(--admin-navy)}
+.admin-muted{color:var(--admin-muted);font-size:13px}
+.admin-notice{display:none;padding:12px 14px;border-radius:11px;margin:12px 0;font-size:14px}
+.admin-notice.ok{display:block;background:#e9f8ef;color:#17663a}
+.admin-notice.err{display:block;background:#fff0ef;color:#a1261d}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.admin-stat{background:#fff;border:1px solid var(--admin-line);border-radius:15px;padding:17px;box-shadow:0 5px 18px #09284408}
+.admin-stat span{display:block;color:var(--admin-muted);font-size:13px}
+.admin-stat strong{display:block;color:var(--admin-navy);font-size:27px;margin-top:7px}
+.admin-panel{background:#fff;border:1px solid var(--admin-line);border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #09284408}
+.admin-panel h2{font-size:18px;color:var(--admin-navy);margin:0 0 13px}
+.admin-tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}
+.admin-tabs button{white-space:nowrap;background:#eaf2f7;color:var(--admin-navy);border:1px solid var(--admin-line);border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}
+.admin-tabs button.active{background:var(--admin-navy);color:#fff}
+.admin-search{width:100%;max-width:380px;border:1px solid #d6e1e9;border-radius:10px;padding:11px 12px;font:inherit;margin:0 0 12px}
+.admin-tablewrap{overflow:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
+.admin-table th,.admin-table td{padding:11px 9px;border-bottom:1px solid var(--admin-line);text-align:right;vertical-align:middle}
+.admin-table th{background:#f7fafc;color:#506477;white-space:nowrap}
+.admin-btn{border:0;border-radius:9px;padding:8px 10px;background:var(--admin-navy);color:#fff;font:inherit;font-size:12px;cursor:pointer;margin:2px}
+.admin-btn.light{background:#eaf7fb;color:#07566a}
+.admin-btn.danger{background:#b42318;color:#fff}
+.admin-btn:disabled{opacity:.5;cursor:not-allowed}
+.admin-empty{padding:20px;text-align:center;color:var(--admin-muted)}
+.admin-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#eef3f6;color:#526477;font-size:11px}
+.admin-status.good{background:#e8f7ee;color:#17663a}
+.admin-status.bad{background:#fff0ef;color:#a1261d}
+.admin-hint{background:#f0f7fb;border:1px solid #dcecf4;border-radius:12px;padding:13px;color:#34566d;font-size:13px;line-height:1.8}
+.admin-section[hidden]{display:none!important}
+@media(max-width:760px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-heading{align-items:flex-start;flex-direction:column}.admin-wrap{margin:15px auto}.admin-panel{padding:13px}.admin-navin{align-items:flex-start}.admin-nav-actions{flex-wrap:wrap;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header class="admin-nav">
+ <div class="admin-navin">
+  <a class="admin-brand" href="index.html"><span class="admin-mark">م</span><span>إدارة سوق المطرية</span></a>
+  <div class="admin-nav-actions"><a class="action" href="index.html">عرض السوق</a><button type="button" data-signout>خروج</button></div>
+ </div>
+</header>
+<main class="admin-wrap">
+ <div class="admin-heading"><div><h1>لوحة الإدارة</h1><div class="admin-muted">مركز متابعة وإدارة سوق المطرية</div></div><div class="admin-muted" id="adminWelcome">جارٍ التحقق من الصلاحيات...</div></div>
+ <div id="adminNotice" class="admin-notice" role="status"></div>
+ <div id="adminContent"><div class="admin-panel admin-empty">جارٍ تحميل لوحة الإدارة...</div></div>
+</main>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const db=window.db;
+let allData={users:[],stores:[],products:[],ads:[],orders:[]};
+let activeTab="overview";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=v=>v?new Date(v).toLocaleDateString("ar-EG"):"—";
+const money=v=>Number(v||0).toLocaleString("ar-EG",{maximumFractionDigits:2});
+const statusLabel=s=>({active:"نشط",paused:"موقوف",published:"منشور",hidden:"مخفي",pending:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",confirmed:"مؤكد",processing:"قيد التجهيز",shipped:"تم الشحن",completed:"مكتمل",cancelled:"ملغي"})[s]||s||"—";
+function notice(msg,type="ok"){const n=$("adminNotice");n.textContent=msg;n.className="admin-notice "+(type==="err"?"err":"ok");}
+function statusPill(s){const cls=["active","published","approved","completed"].includes(s)?"good":["paused","hidden","rejected","cancelled"].includes(s)?"bad":"";return `<span class="admin-status ${cls}">${esc(statusLabel(s))}</span>`;}
+function table(headers,rows){return `<div class="admin-tablewrap"><table class="admin-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="admin-empty">لا توجد بيانات لعرضها.</td></tr>`}</tbody></table></div>`;}
+function render(){
+ const d=allData;
+ $("adminContent").innerHTML=`
+ <div class="admin-stats">
+  <div class="admin-stat"><span>الحسابات</span><strong>${d.users.length}</strong></div>
+  <div class="admin-stat"><span>المتاجر</span><strong>${d.stores.length}</strong></div>
+  <div class="admin-stat"><span>المنتجات</span><strong>${d.products.length}</strong></div>
+  <div class="admin-stat"><span>الطلبات</span><strong>${d.orders.length}</strong></div>
+ </div>
+ <nav class="admin-tabs" aria-label="أقسام الإدارة">
+  ${[["overview","نظرة عامة"],["stores","المتاجر والتجار"],["products","المنتجات"],["orders","الطلبات"],["ads","الإعلانات"],["users","الحسابات"],["delivery","التوصيل"]].map(([id,label])=>`<button type="button" data-tab="${id}" class="${activeTab===id?"active":""}">${label}</button>`).join("")}
+ </nav>
+ <section class="admin-section" ${activeTab!=="overview"?"hidden":""}>
+  <div class="admin-panel"><h2>ملخص المنصة</h2><div class="admin-hint">من هنا تقدر تتابع حالة السوق. استخدم الأقسام بالأعلى لإدارة المتاجر والمنتجات والطلبات والإعلانات. إدارة التوصيل ستُفعّل بعد تجهيز جداول المندوبين وطلبات التوصيل وسياسات الصلاحيات في قاعدة البيانات.</div></div>
+  <div class="admin-panel"><h2>أحدث المتاجر</h2>${table(["المتجر","المنطقة","الحالة"],d.stores.slice(0,5).map(s=>`<tr><td>${esc(s.store_name)}</td><td>${esc(s.city||"—")}</td><td>${statusPill(s.status)}</td></tr>`).join(""))}</div>
+  <div class="admin-panel"><h2>أحدث الطلبات</h2>${table(["رقم الطلب","الإجمالي","الحالة","التاريخ"],d.orders.slice(0,5).map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}</td><td>${money(o.total)} ج.م</td><td>${statusPill(o.status)}</td><td>${date(o.created_at)}</td></tr>`).join(""))}</div>
+ </section>
+ <section class="admin-section" ${activeTab!=="stores"?"hidden":""}><div class="admin-panel"><h2>إدارة المتاجر والتجار</h2><input class="admin-search" data-filter="stores" placeholder="ابحث باسم المتجر أو المنطقة"><div id="storesTable"></div></div></section>
+ <section class="admin-section" ${activeTab!=="products"?"hidden":""}><div class="admin-panel"><h2>مراجعة المنتجات</h2><input class="admin-search" data-filter="products" placeholder="ابحث باسم المنتج"><div id="productsTable"></div></div></section>
+ <section class="admin-section" ${activeTab!=="orders"?"hidden":""}><div class="admin-panel"><h2>متابعة الطلبات</h2><input class="admin-search" data-filter="orders" placeholder="ابحث برقم الطلب"><div id="ordersTable"></div></div></section>
+ <section class="admin-section" ${activeTab!=="ads"?"hidden":""}><div class="admin-panel"><h2>طلبات الإعلانات</h2><div id="adsTable"></div></div></section>
+ <section class="admin-section" ${activeTab!=="users"?"hidden":""}><div class="admin-panel"><h2>الحسابات المسجلة</h2><input class="admin-search" data-filter="users" placeholder="ابحث بالاسم أو البريد"><div id="usersTable"></div></div></section>
+ <section class="admin-section" ${activeTab!=="delivery"?"hidden":""}><div class="admin-panel"><h2>خدمة توصيل سوق المطرية</h2><div class="admin-hint">هذه المرحلة مخصصة للمطرية أولًا. قبل تشغيل التوصيل فعليًا سنضيف جداول مستقلة لطلبات التوصيل والمندوبين ورسوم الخدمة، مع صلاحيات آمنة للأدمن. لن نعرض أزرار تعيين مندوب أو تحصيل رسوم قبل تجهيز قاعدة البيانات حتى لا تتسجل بيانات بشكل غير صحيح.</div></div></section>`;
+ renderTables();
+}
+function renderTables(){
+ const d=allData;
+ const stores=d.stores.map(s=>`<tr><td>${esc(s.store_name)}</td><td>${esc(s.city||"—")}</td><td>${statusPill(s.status)}</td><td><button class="admin-btn" data-action="store-toggle" data-id="${esc(s.id)}" data-status="${s.status==="active"?"paused":"active"}">${s.status==="active"?"إيقاف المتجر":"تفعيل المتجر"}</button></td></tr>`).join("");
+ if($("storesTable"))$("storesTable").innerHTML=table(["المتجر","المنطقة","الحالة","إجراء"],stores);
+ const products=d.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p.price)} ج.م</td><td>${statusPill(p.status)}</td><td><button class="admin-btn" data-action="product-toggle" data-id="${esc(p.id)}" data-status="${p.status==="published"?"hidden":"published"}">${p.status==="published"?"إخفاء":"نشر"}</button></td></tr>`).join("");
+ if($("productsTable"))$("productsTable").innerHTML=table(["المنتج","السعر","الحالة","إجراء"],products);
+ const orders=d.orders.map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}</td><td>${money(o.total)} ج.م</td><td>${statusPill(o.status)}</td><td>${date(o.created_at)}</td></tr>`).join("");
+ if($("ordersTable"))$("ordersTable").innerHTML=table(["رقم الطلب","الإجمالي","الحالة","التاريخ"],orders);
+ const ads=d.ads.map(a=>`<tr><td>${esc(a.plan)}</td><td>${esc(a.days)}</td><td>${statusPill(a.status)}</td><td><button class="admin-btn" data-action="ad-status" data-id="${esc(a.id)}" data-status="approved">موافقة</button><button class="admin-btn danger" data-action="ad-status" data-id="${esc(a.id)}" data-status="rejected">رفض</button></td></tr>`).join("");
+ if($("adsTable"))$("adsTable").innerHTML=table(["الباقة","المدة","الحالة","إجراء"],ads);
+ const users=d.users.map(u=>`<tr><td>${esc(u.full_name||"—")}</td><td>${esc(u.email||"—")}</td><td>${esc(u.role||"—")}</td><td>${date(u.created_at)}</td></tr>`).join("");
+ if($("usersTable"))$("usersTable").innerHTML=table(["الاسم","البريد","نوع الحساب","تاريخ التسجيل"],users);
+}
+function applyFilter(type,value){
+ const q=value.trim().toLocaleLowerCase("ar");
+ const keys={stores:["store_name","city"],products:["name"],orders:["id"],users:["full_name","email"]}[type];
+ if(!keys)return;
+ const filtered=allData[type].filter(row=>keys.some(k=>String(row[k]??"").toLocaleLowerCase("ar").includes(q)));
+ const target=$(type+"Table");if(!target)return;
+ let rows="";
+ if(type==="stores")rows=filtered.map(s=>`<tr><td>${esc(s.store_name)}</td><td>${esc(s.city||"—")}</td><td>${statusPill(s.status)}</td><td><button class="admin-btn" data-action="store-toggle" data-id="${esc(s.id)}" data-status="${s.status==="active"?"paused":"active"}">${s.status==="active"?"إيقاف المتجر":"تفعيل المتجر"}</button></td></tr>`).join("");
+ if(type==="products")rows=filtered.map(p=>`<tr><td>${esc(p.name)}</td><td>${money(p.price)} ج.م</td><td>${statusPill(p.status)}</td><td><button class="admin-btn" data-action="product-toggle" data-id="${esc(p.id)}" data-status="${p.status==="published"?"hidden":"published"}">${p.status==="published"?"إخفاء":"نشر"}</button></td></tr>`).join("");
+ if(type==="orders")rows=filtered.map(o=>`<tr><td>${esc(String(o.id).slice(0,8))}</td><td>${money(o.total)} ج.م</td><td>${statusPill(o.status)}</td><td>${date(o.created_at)}</td></tr>`).join("");
+ if(type==="users")rows=filtered.map(u=>`<tr><td>${esc(u.full_name||"—")}</td><td>${esc(u.email||"—")}</td><td>${esc(u.role||"—")}</td><td>${date(u.created_at)}</td></tr>`).join("");
+ const heads={stores:["المتجر","المنطقة","الحالة","إجراء"],products:["المنتج","السعر","الحالة","إجراء"],orders:["رقم الطلب","الإجمالي","الحالة","التاريخ"],users:["الاسم","البريد","نوع الحساب","تاريخ التسجيل"]};
+ target.innerHTML=table(heads[type],rows);
+}
+async function updateRow(table,id,payload,success){
+ const {error}=await db.from(table).update(payload).eq("id",id);
+ if(error)throw error;
+ notice(success);await loadData();
+}
+async function loadData(){
+ const results=await Promise.all([
+  db.from("profiles").select("id,email,full_name,role,created_at").order("created_at",{ascending:false}).limit(200),
+  db.from("stores").select("id,store_name,status,city,created_at").order("created_at",{ascending:false}).limit(200),
+  db.from("products").select("id,name,status,price,created_at").order("created_at",{ascending:false}).limit(200),
+  db.from("ad_campaigns").select("id,plan,status,days,store_id,created_at").order("created_at",{ascending:false}).limit(200),
+  db.from("orders").select("id,status,total,created_at").order("created_at",{ascending:false}).limit(200)
+ ]);
+ const names=["الحسابات","المتاجر","المنتجات","الإعلانات","الطلبات"];
+ for(let i=0;i<results.length;i++)if(results[i].error)throw new Error("تعذر تحميل "+names[i]+": "+results[i].error.message);
+ allData={users:results[0].data||[],stores:results[1].data||[],products:results[2].data||[],ads:results[3].data||[],orders:results[4].data||[]};
+ render();
+}
+async function init(){
+ try{
+  if(!db)throw new Error("إعداد Supabase غير مكتمل. راجع assets/config.js.");
+  const profile=await M.profile();
+  if(!profile||profile.role!=="admin")throw new Error("ليس لديك صلاحية مدير المنصة.");
+  $("adminWelcome").textContent="مرحبًا بك في إدارة المنصة";
+  await loadData();
+ }catch(e){$("adminContent").innerHTML=`<div class="admin-panel admin-empty">${esc(e.message||e)}</div>`;}
+}
+document.addEventListener("click",async e=>{
+ const tab=e.target.closest("[data-tab]");
+ if(tab){activeTab=tab.dataset.tab;render();return;}
+ const btn=e.target.closest("[data-action]");
+ if(!btn)return;
+ const {action,id,status}=btn.dataset;
+ if(!id)return;
+ btn.disabled=true;
+ try{
+  if(action==="store-toggle")await updateRow("stores",id,{status},status==="active"?"تم تفعيل المتجر.":"تم إيقاف المتجر.");
+  if(action==="product-toggle")await updateRow("products",id,{status},status==="published"?"تم نشر المنتج.":"تم إخفاء المنتج.");
+  if(action==="ad-status")await updateRow("ad_campaigns",id,{status},status==="approved"?"تمت الموافقة على الإعلان.":"تم رفض الإعلان.");
+ }catch(err){notice(err.message||String(err),"err");btn.disabled=false;}
+});
+document.addEventListener("input",e=>{const el=e.target.closest("[data-filter]");if(el)applyFilter(el.dataset.filter,el.value);});
+init();
+})();
+</script>
+</body>
+</html>
