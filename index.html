@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="assets/market-blue.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/config.js"></script>
+<style>
+/* تحسينات ربط بطاقات المنتجات بالمتاجر دون تغيير الهوية الحالية */
+.product-card-category{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:20px;background:#e9f7fb;color:#12627e;font-size:10px;font-weight:800}
+.product-card-store{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:#159bb2;font-size:10px;font-weight:900}
+.market-card[hidden]{display:none!important}
+</style>
 </head>
 <body class="home-page">
 <div class="market-topline"><div class="market-wrap topline-inner">
@@ -45,13 +51,13 @@
 <section class="market-wrap home-section" id="categories">
 <div class="market-section-title"><div><h2>تصفح أقسام السوق</h2><p>اختار القسم وشوف المنتجات المتاحة</p></div><span class="categories-title-icon" aria-hidden="true">▦</span></div>
 <div class="category-strip">
-<a href="category.html?category=ملابس%20وموضة" data-category="ملابس وموضة"><b><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="ملابس وموضة" loading="lazy"></b><span>ملابس وموضة</span></a>
-<a href="category.html?category=إلكترونيات" data-category="إلكترونيات"><b><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=85" alt="إلكترونيات" loading="lazy"></b><span>إلكترونيات</span></a>
-<a href="category.html?category=مستلزمات%20المنزل" data-category="مستلزمات المنزل"><b><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=85" alt="مستلزمات المنزل" loading="lazy"></b><span>مستلزمات المنزل</span></a>
-<a href="category.html?category=جمال%20وعناية" data-category="جمال وعناية"><b><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=85" alt="جمال وعناية" loading="lazy"></b><span>جمال وعناية</span></a>
-<a href="category.html?category=أدوات%20رياضية" data-category="أدوات رياضية"><b><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=85" alt="أدوات رياضية" loading="lazy"></b><span>أدوات رياضية</span></a>
-<a href="category.html?category=أطعمة%20ومشروبات" data-category="أطعمة ومشروبات"><b><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=85" alt="أطعمة ومشروبات" loading="lazy"></b><span>أطعمة ومشروبات</span></a>
-<a href="category.html?category=هدايا%20وديكورات" data-category="هدايا وديكورات"><b><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=85" alt="هدايا وديكورات" loading="lazy"></b><span>هدايا وديكورات</span></a>
+<a href="category.html?category=%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D9%88%D9%85%D9%88%D8%B6%D8%A9" data-category="ملابس وموضة"><b><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=85" alt="ملابس وموضة" loading="lazy"></b><span>ملابس وموضة</span></a>
+<a href="category.html?category=%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA" data-category="إلكترونيات"><b><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=500&q=85" alt="إلكترونيات" loading="lazy"></b><span>إلكترونيات</span></a>
+<a href="category.html?category=%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84" data-category="مستلزمات المنزل"><b><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=85" alt="مستلزمات المنزل" loading="lazy"></b><span>مستلزمات المنزل</span></a>
+<a href="category.html?category=%D8%AC%D9%85%D8%A7%D9%84%20%D9%88%D8%B9%D9%86%D8%A7%D9%8A%D8%A9" data-category="جمال وعناية"><b><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=85" alt="جمال وعناية" loading="lazy"></b><span>جمال وعناية</span></a>
+<a href="category.html?category=%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9" data-category="أدوات رياضية"><b><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=85" alt="أدوات رياضية" loading="lazy"></b><span>أدوات رياضية</span></a>
+<a href="category.html?category=%D8%A3%D8%B7%D8%B9%D9%85%D8%A9%20%D9%88%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA" data-category="أطعمة ومشروبات"><b><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=500&q=85" alt="أطعمة ومشروبات" loading="lazy"></b><span>أطعمة ومشروبات</span></a>
+<a href="category.html?category=%D9%87%D8%AF%D8%A7%D9%8A%D8%A7%20%D9%88%D8%AF%D9%8A%D9%83%D9%88%D8%B1%D8%A7%D8%AA" data-category="هدايا وديكورات"><b><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=500&q=85" alt="هدايا وديكورات" loading="lazy"></b><span>هدايا وديكورات</span></a>
 <a href="category.html" class="all-categories"><b class="all-categories-icon" aria-hidden="true">▦</b><span>جميع الأقسام</span></a>
 </div></section>
 
@@ -63,7 +69,7 @@
 </div></section>
 
 <section class="market-wrap home-section" id="products">
-<div class="market-section-title"><div><h2>أحدث المنتجات</h2><p>أحدث ما أضافته متاجر سوق المطرية</p></div><span aria-hidden="true">▣</span></div>
+<div class="market-section-title"><div><h2>أحدث المنتجات</h2><p>اضغط على المنتج لزيارة متجر التاجر صاحب المنتج</p></div><span aria-hidden="true">▣</span></div>
 <div id="products-list" class="market-cards product-cards"><div class="market-empty">جاري تحميل المنتجات...</div></div>
 </section>
 </main>
@@ -116,7 +122,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         .limit(8),
 
       window.db.from("products")
-        .select("id,store_id,name,description,price,images,stock,category,subcategory")
+        .select("id,store_id,name,description,price,images,stock,category,subcategory,created_at")
         .eq("status", "published")
         .gt("stock", 0)
         .order("created_at", { ascending: false })
@@ -147,18 +153,41 @@ document.addEventListener("DOMContentLoaded", async () => {
       showError(products, "تعذر تحميل المنتجات: " + productResult.error.message);
     } else {
       const rows = productResult.data || [];
-      products.innerHTML = rows.length ? rows.map(product => `
-        <a class="market-card" href="store.html?id=${encodeURIComponent(product.store_id)}">
-          <div class="market-card-image product-photo">
-            ${productImage(product)}
-          </div>
-          <div class="market-card-info">
-            <b>${safe(product.name)}</b>
-            <small>${safe(product.description || "منتج من متاجر سوق المطرية")}</small>
-            <strong>${money(product.price)}</strong>
-          </div>
-        </a>
-      `).join("") : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
+      const storeIds = [...new Set(rows.map(product => product.store_id).filter(Boolean))];
+      const storeNameById = {};
+      if (storeIds.length) {
+        const namesResult = await window.db.from("stores")
+          .select("id,store_name")
+          .in("id", storeIds);
+        if (!namesResult.error) {
+          (namesResult.data || []).forEach(store => {
+            storeNameById[String(store.id)] = store.store_name || "متجر سوق المطرية";
+          });
+        }
+      }
+
+      products.innerHTML = rows.length ? rows.map(product => {
+        const storeId = product.store_id ? String(product.store_id) : "";
+        const storeUrl = storeId
+          ? `store.html?id=${encodeURIComponent(storeId)}`
+          : "category.html";
+        const storeName = storeNameById[storeId] || "زيارة متجر التاجر";
+        const categoryUrl = product.category
+          ? `category.html?category=${encodeURIComponent(product.category)}`
+          : "category.html";
+        return `
+          <a class="market-card" href="${storeUrl}" aria-label="زيارة متجر ${safe(storeName)}">
+            <div class="market-card-image product-photo">${productImage(product)}</div>
+            <div class="market-card-info">
+              <b>${safe(product.name)}</b>
+              <small>${safe(product.description || "منتج من متاجر سوق المطرية")}</small>
+              <strong>${money(product.price)}</strong>
+              ${product.category ? `<a class="product-card-category" href="${categoryUrl}" onclick="event.stopPropagation()">${safe(product.category)}${product.subcategory ? " - " + safe(product.subcategory) : ""}</a>` : ""}
+              <span class="product-card-store"><span>${safe(storeName)}</span><span>زيارة المتجر ←</span></span>
+            </div>
+          </a>
+        `;
+      }).join("") : '<div class="market-empty">لا توجد منتجات منشورة حاليًا.</div>';
     }
   } catch (error) {
     showError(stores, "حدث خطأ أثناء تحميل بيانات السوق.");
